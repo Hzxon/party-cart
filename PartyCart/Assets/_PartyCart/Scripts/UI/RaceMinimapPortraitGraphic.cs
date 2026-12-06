@@ -18,7 +18,7 @@ public sealed class RaceMinimapPortraitGraphic : MaskableGraphic
 
     public void SetTarget(Vector2 actualOffset)
     {
-        if ((targetOffset - actualOffset).sqrMagnitude < 0.01f) return;
+        if ((targetOffset - actualOffset).sqrMagnitude < 1.0f) return;
         targetOffset = actualOffset;
         SetVerticesDirty();
     }

@@ -17,6 +17,7 @@ public sealed class PartyCartPlayerRecovery : MonoBehaviour
     private Vector3 spawnPosition, safePosition;
     private Quaternion spawnRotation, safeRotation;
     private float safeProgress, wrongSeconds, nextSafeCheck, cooldownUntil, statusUntil, stuckSeconds;
+    private float safeRoadHalfWidth = 4.5f;
     private bool hasSafe, requested;
     private readonly RaycastHit[] groundHits = new RaycastHit[16];
     private readonly Collider[] overlaps = new Collider[64];
@@ -29,6 +30,8 @@ public sealed class PartyCartPlayerRecovery : MonoBehaviour
         driver = GetComponent<FungsiGerak>();
         spawnPosition = body.position;
         spawnRotation = body.rotation;
+        var extrude = FindAnyObjectByType<UnityEngine.Splines.SplineExtrude>();
+        safeRoadHalfWidth = extrude != null && extrude.Radius > 1f ? Mathf.Max(4.5f, extrude.Radius * 0.5f + 2.5f) : 4.5f;
     }
 
     private bool CanRecover => RaceCountdownController.RaceStarted && !PartyCartGameOverlay.IsGamePaused &&
@@ -54,11 +57,12 @@ public sealed class PartyCartPlayerRecovery : MonoBehaviour
         Vector3 roadOffset = Vector3.ProjectOnPlane(body.position - center, Vector3.up);
         stuckSeconds = velocity.sqrMagnitude < .25f && Mathf.Abs(Input.GetAxisRaw("Vertical")) > .5f
             ? stuckSeconds + Time.fixedDeltaTime : 0f;
-        NeedsHelp = roadOffset.sqrMagnitude > 4.5f * 4.5f || Vector3.Dot(transform.up, Vector3.up) < .65f ||
+        NeedsHelp = roadOffset.sqrMagnitude > safeRoadHalfWidth * safeRoadHalfWidth || Vector3.Dot(transform.up, Vector3.up) < .65f ||
             body.position.y < center.y - 3f || stuckSeconds >= 1.5f;
-        bool backwards = Vector3.Dot(velocity, direction) < -1.5f;
+        Vector3 facing = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+        bool backwards = Vector3.Dot(velocity, direction) < -2.2f && velocity.sqrMagnitude > 4f && Vector3.Dot(facing, direction) < -0.25f;
         wrongSeconds = backwards ? wrongSeconds + Time.fixedDeltaTime : 0f;
-        WrongWay = wrongSeconds >= .75f;
+        WrongWay = wrongSeconds >= .85f;
 
         if (requested)
         {
@@ -70,7 +74,7 @@ public sealed class PartyCartPlayerRecovery : MonoBehaviour
         nextSafeCheck = Time.time + .25f;
         Vector3 lateral = body.position - center;
         lateral.y = 0;
-        if (lateral.sqrMagnitude > 4.5f * 4.5f || Vector3.Dot(transform.up, Vector3.up) < .9f ||
+        if (lateral.sqrMagnitude > safeRoadHalfWidth * safeRoadHalfWidth || Vector3.Dot(transform.up, Vector3.up) < .9f ||
             Vector3.Dot(transform.forward, direction) < .3f || backwards) return;
         // Save a road-centred point behind the actual car, not an anticipatory AI target.
         if (!TryRoadPosition(center, out var position)) return;
@@ -172,7 +176,7 @@ public sealed class PartyCartPlayerRecovery : MonoBehaviour
         NeedsHelp = false;
         WrongWay = false;
         cooldownUntil = Time.time + 2f;
-        Status = "Kembali ke lintasan!";
+        Status = "Back on track!";
         statusUntil = Time.unscaledTime + 1.3f;
         ResetCount++;
     }

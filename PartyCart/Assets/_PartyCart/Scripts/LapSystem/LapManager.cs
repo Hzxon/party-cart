@@ -50,13 +50,13 @@ public class LapManager : MonoBehaviour
             raceFinished = true;
             FinishedAt = Time.timeAsDouble;
             playerCar.GetComponent<RaceProgressTracker>()?.RecordFinish();
-            Debug.Log("Balapan selesai! " + totalLaps + " lap lengkap.");
+            Debug.Log("Race finished! " + totalLaps + " laps completed.");
         }
         else
         {
             currentLap++;
             nextCheckpoint = 1;
-            Debug.Log("Lap " + currentLap + "/" + totalLaps + " dimulai.");
+            Debug.Log("Lap " + currentLap + "/" + totalLaps + " started.");
         }
     }
 

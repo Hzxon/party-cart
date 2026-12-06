@@ -2,49 +2,152 @@
     <Style src="../../_PartyCart/UI/PitPassTheme.uss" />
     <Style src="../../_PartyCart/UI/GameOverlay.uss" />
     <ui:VisualElement name="game-overlay" class="game-overlay pit-pass" picking-mode="Ignore">
+        <ui:VisualElement name="item-hud" class="item-hud" picking-mode="Ignore">
+            <ui:VisualElement name="item-badge" class="item-badge" picking-mode="Ignore">
+                <ui:VisualElement name="item-inner-ring" class="item-inner-ring" picking-mode="Ignore" />
+                <ui:Label name="item-code" text="?" class="pit-title item-code" picking-mode="Ignore" />
+                <ui:VisualElement name="item-icon" class="item-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="item-track" class="item-track" picking-mode="Ignore">
+                    <ui:VisualElement name="item-fill" class="item-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="item-keycap" text="E" class="pit-title item-keycap" picking-mode="Ignore" />
+        </ui:VisualElement>
+
         <ui:VisualElement name="wrong-way" class="wrong-way" picking-mode="Ignore">
             <ui:Label text="↶" class="wrong-icon" />
-            <ui:VisualElement><ui:Label text="SALAH ARAH!" class="pit-title warning-title" /><ui:Label text="Putar balik ke arah lintasan" class="warning-detail" /></ui:VisualElement>
+            <ui:VisualElement>
+                <ui:Label text="WRONG WAY!" class="pit-title warning-title" />
+                <ui:Label text="Turn around towards the track" class="warning-detail" />
+            </ui:VisualElement>
         </ui:VisualElement>
+
         <ui:VisualElement name="reset-prompt" class="reset-prompt" picking-mode="Ignore">
-            <ui:Label name="reset-caption" text="Kembali ke titik aman terakhir" class="reset-caption" />
-            <ui:VisualElement class="reset-ticket"><ui:Label text="R" class="keycap" /><ui:VisualElement class="reset-info"><ui:Label text="TAHAN UNTUK RESET" class="pit-title reset-title" /><ui:VisualElement class="reset-track"><ui:VisualElement name="reset-fill" class="reset-fill" /></ui:VisualElement></ui:VisualElement></ui:VisualElement>
+            <ui:Label name="reset-caption" text="Return to last safe point" class="reset-caption" />
+            <ui:VisualElement class="reset-ticket">
+                <ui:Label text="R" class="keycap pit-title" />
+                <ui:VisualElement class="reset-info">
+                    <ui:Label text="HOLD TO RESET" class="pit-title reset-title" />
+                    <ui:VisualElement class="reset-track"><ui:VisualElement name="reset-fill" class="reset-fill" /></ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
         </ui:VisualElement>
+
         <ui:VisualElement name="drift-hud" class="drift-hud" picking-mode="Ignore">
-            <ui:VisualElement class="drift-heading"><ui:Label name="drift-title" text="DRIFT" class="pit-title drift-title" /><ui:Label name="drift-hint" text="TAHAN SPACE + BELOK" class="drift-hint" /></ui:VisualElement>
+            <ui:VisualElement class="drift-heading">
+                <ui:Label name="drift-title" text="DRIFT" class="pit-title drift-title" />
+                <ui:Label name="drift-hint" text="HOLD SPACE + STEER" class="drift-hint" />
+            </ui:VisualElement>
             <ui:VisualElement class="drift-track"><ui:VisualElement name="drift-fill" class="drift-fill" /></ui:VisualElement>
         </ui:VisualElement>
+
         <ui:VisualElement name="game-modal" class="game-modal">
+            <!-- PAUSE PAGE -->
             <ui:VisualElement name="pause-page" class="overlay-paper pause-paper">
-                <ui:Label text="PARTY CART" class="paper-wordmark pit-title" />
-                <ui:Label text="PAUSE" class="overlay-title pit-title" />
-                <ui:Button name="resume" text="LANJUT BALAP    ▸" class="pit-button pit-primary pit-title overlay-button" />
-                <ui:Button name="pause-settings" text="PENGATURAN" class="pit-button pit-title overlay-button" />
-                <ui:Button name="restart" text="ULANG BALAP" class="pit-button pit-title overlay-button" />
-                <ui:Button name="main-menu" text="KEMBALI KE MENU" class="text-button" />
-                <ui:Label text="ESC   Kembali" class="keyboard-hint" />
+                <ui:Label text="PAUSED" class="overlay-title pit-title" />
+                <ui:Button name="resume" text="RESUME RACE" class="pit-button pit-primary pit-title overlay-button" />
+                <ui:Button name="pause-settings" text="SETTINGS" class="pit-button pit-title overlay-button" />
+                <ui:Button name="restart" text="RESTART RACE" class="pit-button pit-title overlay-button" />
+                <ui:Button name="main-menu" text="MAIN MENU" class="pit-button pit-title overlay-button overlay-button--danger" />
             </ui:VisualElement>
-            <ui:VisualElement name="settings-page" class="overlay-paper settings-paper">
-                <ui:Label text="PARTY CART" class="paper-wordmark pit-title" />
-                <ui:Label text="PENGATURAN" class="overlay-title settings-title pit-title" />
-                <ui:VisualElement class="options-tabs"><ui:Button name="audio-tab" text="AUDIO" class="options-tab" /><ui:Button name="display-tab" text="TAMPILAN" class="options-tab" /></ui:VisualElement>
-                <ui:VisualElement name="audio-options" class="options-content">
-                    <ui:VisualElement class="setting-row"><ui:Label text="VOLUME UTAMA" class="setting-label" /><ui:Slider name="master-volume" low-value="0" high-value="100" class="volume-slider" /><ui:Label name="master-value" text="80%" class="setting-value" /></ui:VisualElement>
-                    <ui:VisualElement class="setting-row"><ui:Label text="MUSIK" class="setting-label" /><ui:Slider name="music-volume" low-value="0" high-value="100" class="volume-slider" /><ui:Label name="music-value" text="65%" class="setting-value" /></ui:VisualElement>
-                    <ui:VisualElement class="setting-row"><ui:Label text="EFEK SUARA" class="setting-label" /><ui:Slider name="effects-volume" low-value="0" high-value="100" class="volume-slider" /><ui:Label name="effects-value" text="90%" class="setting-value" /></ui:VisualElement>
+
+            <!-- SETTINGS PAGE (Exact Attach 2 Diagonal CTR Split Structure, Borderless Controls) -->
+            <ui:VisualElement name="settings-page" class="settings-page">
+                <ui:VisualElement name="settings-backdrop" class="settings-backdrop" picking-mode="Ignore" />
+                <ui:VisualElement class="settings-scrim" picking-mode="Ignore" />
+
+                <ui:Label text="SETTINGS" class="settings-title pit-title" picking-mode="Ignore" />
+
+                <ui:VisualElement class="settings-left-stage" picking-mode="Ignore">
+                    <ui:VisualElement name="settings-kart-art" class="settings-kart-art" picking-mode="Ignore" />
+
+                    <ui:VisualElement class="settings-content-card">
+                        <ui:Label name="settings-category-heading" text="AUDIO" class="settings-category-heading pit-title" />
+
+                        <ui:VisualElement name="audio-options" class="options-content">
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Master Volume" class="setting-label arcade-sub" />
+                                <ui:Slider name="master-volume" low-value="0" high-value="100" class="volume-slider" />
+                                <ui:Label name="master-value" text="80%" class="setting-value pit-title" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Music (BGM)" class="setting-label arcade-sub" />
+                                <ui:Slider name="music-volume" low-value="0" high-value="100" class="volume-slider" />
+                                <ui:Label name="music-value" text="65%" class="setting-value pit-title" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Sound Effects" class="setting-label arcade-sub" />
+                                <ui:Slider name="effects-volume" low-value="0" high-value="100" class="volume-slider" />
+                                <ui:Label name="effects-value" text="90%" class="setting-value pit-title" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="display-options" class="options-content">
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Graphics Quality" class="setting-label arcade-sub" />
+                                <ui:DropdownField name="graphics-quality" class="setting-dropdown" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Resolution" class="setting-label arcade-sub" />
+                                <ui:DropdownField name="screen-resolution" class="setting-dropdown" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="setting-row">
+                                <ui:Label text="Fullscreen" class="setting-label arcade-sub" />
+                                <ui:Toggle name="fullscreen" text="Fullscreen" class="fullscreen-toggle" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="controls-options" class="options-content">
+                            <ui:VisualElement class="control-bind-row"><ui:Label text="Drive / Brake" class="setting-label arcade-sub" /><ui:Label text="W / S" class="control-key-pill pit-title" /></ui:VisualElement>
+                            <ui:VisualElement class="control-bind-row"><ui:Label text="Steer Left / Right" class="setting-label arcade-sub" /><ui:Label text="A / D" class="control-key-pill pit-title" /></ui:VisualElement>
+                            <ui:VisualElement class="control-bind-row"><ui:Label text="Drift Boost" class="setting-label arcade-sub" /><ui:Label text="SPACE" class="control-key-pill pit-title" /></ui:VisualElement>
+                            <ui:VisualElement class="control-bind-row"><ui:Label text="Use Item" class="setting-label arcade-sub" /><ui:Label text="E" class="control-key-pill pit-title" /></ui:VisualElement>
+                            <ui:VisualElement class="control-bind-row"><ui:Label text="Reset Kart" class="setting-label arcade-sub" /><ui:Label text="HOLD R" class="control-key-pill pit-title" /></ui:VisualElement>
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="gameplay-options" class="options-content">
+                            <ui:Label text="AI Difficulty Preset" class="setting-label arcade-sub" />
+                            <ui:VisualElement class="settings-diff-row">
+                                <ui:Button name="settings-diff-rookie" text="ROOKIE (1.0x)" class="pit-button settings-diff-btn pit-title" />
+                                <ui:Button name="settings-diff-pro" text="PRO (1.35x)" class="pit-button settings-diff-btn pit-title" />
+                                <ui:Button name="settings-diff-master" text="MASTER (1.75x)" class="pit-button settings-diff-btn pit-title" />
+                            </ui:VisualElement>
+                            <ui:Label name="settings-diff-desc" text="Balanced Arcade AI • 1.35x Coin Reward" class="settings-gameplay-note arcade-sub" />
+                        </ui:VisualElement>
+
+                        <ui:VisualElement name="extras-options" class="options-content">
+                            <ui:Label text="PARTY CART" class="settings-extras-title pit-title" />
+                            <ui:Label text="Bright Arcade Kart Racing featuring Pot Head, Robber Car, and Cardboard Mask across Sakura Forest." class="settings-gameplay-note arcade-sub" />
+                            <ui:Label text="Earn coins from placements, drifts, bomb hits, and shield blocks to unlock &amp; upgrade every kart in Garage Shop!" class="settings-gameplay-note arcade-sub" />
+                        </ui:VisualElement>
+
+                        <ui:Label name="options-status" class="options-status arcade-sub" />
+
+                        <ui:VisualElement class="options-footer">
+                            <ui:Button name="options-back" text="BACK" class="pit-button pit-title back-button" />
+                            <ui:Button name="options-save" text="SAVE" class="pit-button pit-primary pit-title save-button" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="display-options" class="options-content">
-                    <ui:VisualElement class="setting-row"><ui:Label text="KUALITAS GRAFIS" class="setting-label" /><ui:DropdownField name="graphics-quality" class="setting-dropdown" /></ui:VisualElement>
-                    <ui:VisualElement class="setting-row"><ui:Label text="RESOLUSI" class="setting-label" /><ui:DropdownField name="screen-resolution" class="setting-dropdown" /></ui:VisualElement>
-                    <ui:VisualElement class="setting-row"><ui:Label text="LAYAR PENUH" class="setting-label" /><ui:Toggle name="fullscreen" text="Fullscreen" class="fullscreen-toggle" /></ui:VisualElement>
+
+                <!-- RIGHT DIAGONAL BRIGHT CTR BLUE CATEGORY TABS (Attach 2) -->
+                <ui:VisualElement name="settings-right-rail" class="settings-right-rail">
+                    <ui:Button name="audio-tab" text="AUDIO" class="options-tab pit-title is-selected" />
+                    <ui:Button name="display-tab" text="DISPLAY" class="options-tab pit-title" />
+                    <ui:Button name="controls-tab" text="CONTROLS" class="options-tab pit-title" />
+                    <ui:Button name="gameplay-tab" text="GAMEPLAY" class="options-tab pit-title" />
+                    <ui:Button name="extras-tab" text="EXTRAS" class="options-tab pit-title" />
                 </ui:VisualElement>
-                <ui:Label name="options-status" class="options-status" />
-                <ui:VisualElement class="options-footer"><ui:Button name="options-back" text="ESC   Kembali" class="text-button" /><ui:Button name="options-save" text="SIMPAN" class="pit-button pit-primary pit-title save-button" /></ui:VisualElement>
             </ui:VisualElement>
+
+            <!-- CONFIRM DIALOG -->
             <ui:VisualElement name="confirm-page" class="overlay-paper confirm-paper">
-                <ui:Label name="confirm-title" text="ULANG BALAP?" class="overlay-title confirm-title pit-title" />
-                <ui:Label name="confirm-message" class="confirm-message" />
-                <ui:VisualElement class="confirm-buttons"><ui:Button name="confirm-no" text="BATAL" class="pit-button" /><ui:Button name="confirm-yes" text="YA, LANJUT" class="pit-button pit-primary" /></ui:VisualElement>
+                <ui:Label name="confirm-title" text="RESTART RACE?" class="overlay-title confirm-title pit-title" />
+                <ui:Label name="confirm-message" class="confirm-message arcade-sub" />
+                <ui:VisualElement class="confirm-buttons">
+                    <ui:Button name="confirm-no" text="CANCEL" class="pit-button pit-title" />
+                    <ui:Button name="confirm-yes" text="YES, CONTINUE" class="pit-button pit-primary pit-title" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>

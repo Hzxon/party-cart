@@ -8,6 +8,7 @@ public class RaceManager : MonoBehaviour
     public static RaceManager Instance;
 
     private readonly List<RaceProgressTracker> racers = new List<RaceProgressTracker>();
+    private System.Comparison<RaceProgressTracker> rankingComparison;
     private int nextFinishOrder;
     private readonly List<string> opponentNames = new List<string>
     {
@@ -93,17 +94,32 @@ public class RaceManager : MonoBehaviour
     // Return a copy so callers cannot reorder the registration list.
     public List<RaceProgressTracker> GetRanking()
     {
-        var ranking = racers.FindAll(r => r != null);
-        ranking.Sort((a, b) =>
-        {
-            if (a.FinishRecorded != b.FinishRecorded) return a.FinishRecorded ? -1 : 1;
-            int comparison = a.FinishRecorded
-                ? a.FinishedAt.CompareTo(b.FinishedAt)
-                : b.GetProgress().CompareTo(a.GetProgress());
-            if (comparison == 0 && a.FinishRecorded)
-                comparison = a.FinishOrder.CompareTo(b.FinishOrder);
-            return comparison != 0 ? comparison : racers.IndexOf(a).CompareTo(racers.IndexOf(b));
-        });
+        var ranking = new List<RaceProgressTracker>(racers.Count);
+        PopulateRanking(ranking);
         return ranking;
+    }
+
+    /// <summary>Zero-allocation variant of <see cref="GetRanking"/> for frequent HUD polling.</summary>
+    public void PopulateRanking(List<RaceProgressTracker> destination)
+    {
+        if (destination == null) return;
+        destination.Clear();
+        for (int i = 0; i < racers.Count; i++)
+        {
+            if (racers[i] != null) destination.Add(racers[i]);
+        }
+        if (rankingComparison == null) rankingComparison = CompareRacers;
+        destination.Sort(rankingComparison);
+    }
+
+    private int CompareRacers(RaceProgressTracker a, RaceProgressTracker b)
+    {
+        if (a.FinishRecorded != b.FinishRecorded) return a.FinishRecorded ? -1 : 1;
+        int comparison = a.FinishRecorded
+            ? a.FinishedAt.CompareTo(b.FinishedAt)
+            : b.GetProgress().CompareTo(a.GetProgress());
+        if (comparison == 0 && a.FinishRecorded)
+            comparison = a.FinishOrder.CompareTo(b.FinishOrder);
+        return comparison != 0 ? comparison : racers.IndexOf(a).CompareTo(racers.IndexOf(b));
     }
 }

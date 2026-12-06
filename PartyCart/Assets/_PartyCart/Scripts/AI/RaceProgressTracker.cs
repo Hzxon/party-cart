@@ -32,12 +32,15 @@ public class RaceProgressTracker : MonoBehaviour
     public float waypointReachDistance = 3f;
     private bool crossedStart;
     private int waypointsSinceStart;
+    private float cachedRoadHalfWidth = -1f;
 
     private void Start()
     {
         // All competitors race the same distance as the player's checkpoint system.
         var laps = playerLapManager != null ? playerLapManager : FindAnyObjectByType<LapManager>();
         if (laps != null) totalLaps = laps.TotalLaps;
+        var extrude = FindAnyObjectByType<UnityEngine.Splines.SplineExtrude>();
+        cachedRoadHalfWidth = extrude != null && extrude.Radius > 1f ? extrude.Radius * 0.5f : 5f;
         if (RaceManager.Instance != null)
             RaceManager.Instance.Register(this);
     }
@@ -58,15 +61,21 @@ public class RaceProgressTracker : MonoBehaviour
         var manager = WaypointManager.Instance;
         if (manager == null || manager.waypoints.Count < 3 || HasFinished || !RaceCountdownController.RaceStarted) return;
 
-        // Test the target plane as well as its radius so fast cars cannot miss a node.
+        float halfWidth = cachedRoadHalfWidth > 0f ? cachedRoadHalfWidth : 5f;
+        float effectiveNear = Mathf.Max(waypointReachDistance, halfWidth + 3.5f);
+        float effectiveLateralMax = Mathf.Max(waypointReachDistance * 2f, halfWidth + 6f);
+
+        // Test the target plane as well as its full road-width radius so wide tracks never freeze behind.
         for (int advanced = 0; advanced < 8; advanced++)
         {
             var target = manager.GetWaypoint(currentWaypointIndex);
             var previous = manager.GetWaypoint(currentWaypointIndex - 1);
             Vector3 offset = Vector3.ProjectOnPlane(transform.position - target.transform.position, Vector3.up);
             Vector3 direction = Vector3.ProjectOnPlane(target.transform.position - previous.transform.position, Vector3.up).normalized;
-            bool near = offset.magnitude <= waypointReachDistance;
-            bool passed = Vector3.Dot(offset, direction) >= 0f && offset.magnitude <= waypointReachDistance * 2f;
+            float along = Vector3.Dot(offset, direction);
+            float lateral = (offset - direction * along).magnitude;
+            bool near = offset.magnitude <= effectiveNear;
+            bool passed = along >= 0f && along <= 22f && lateral <= effectiveLateralMax;
             // Starting and completing a lap both require crossing the line, not entering its radius.
             if (currentWaypointIndex == 0 && !passed) break;
             if (!near && !passed) break;

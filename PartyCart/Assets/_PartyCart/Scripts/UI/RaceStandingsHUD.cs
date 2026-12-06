@@ -22,6 +22,9 @@ public sealed class RaceStandingsHUD : MonoBehaviour
     private const float RowStep = 110f;
     private readonly Dictionary<RaceProgressTracker, Entry> entries = new Dictionary<RaceProgressTracker, Entry>();
     private readonly List<RaceProgressTracker> displayedOrder = new List<RaceProgressTracker>();
+    private readonly List<RaceProgressTracker> rankingBuffer = new List<RaceProgressTracker>();
+    private readonly List<RaceProgressTracker> nextWindow = new List<RaceProgressTracker>();
+    private readonly HashSet<RaceProgressTracker> visibleSet = new HashSet<RaceProgressTracker>();
     private RectTransform standings;
     private RectTransform positionCard;
     private TextMeshProUGUI positionNumber;
@@ -95,12 +98,13 @@ public sealed class RaceStandingsHUD : MonoBehaviour
         if (lapManager == null) lapManager = FindAnyObjectByType<LapManager>();
         if (player == null && lapManager != null && lapManager.PlayerCar != null)
             player = lapManager.PlayerCar.GetComponent<RaceProgressTracker>();
-        var ranking = raceManager != null ? raceManager.GetRanking() : null;
-        PlayerPosition = ranking != null && player != null ? ranking.IndexOf(player) + 1 : 0;
-        RacerCount = ranking != null ? ranking.Count : 0;
+        if (raceManager != null) raceManager.PopulateRanking(rankingBuffer);
+        else rankingBuffer.Clear();
+        PlayerPosition = player != null ? rankingBuffer.IndexOf(player) + 1 : 0;
+        RacerCount = rankingBuffer.Count;
         bool ready = PlayerPosition > 0;
-        standings.gameObject.SetActive(ready);
-        positionCard.gameObject.SetActive(ready);
+        if (standings.gameObject.activeSelf != ready) standings.gameObject.SetActive(ready);
+        if (positionCard.gameObject.activeSelf != ready) positionCard.gameObject.SetActive(ready);
         if (!ready) return;
 
         // Only update text on an actual rank change, not every standings refresh.
@@ -110,24 +114,55 @@ public sealed class RaceStandingsHUD : MonoBehaviour
             positionNumber.text = PlayerPosition + "<voffset=0.65em><size=42%><color=#F6F3E7>" +
                 OrdinalSuffix(PlayerPosition) + "</color></size></voffset>";
         }
-        foreach (var entry in entries.Values) entry.Root.gameObject.SetActive(false);
-        displayedOrder.Clear();
+
         int count = Mathf.Min(MaxRows, RacerCount);
-        standings.sizeDelta = new Vector2(PortraitSize, PortraitSize + (count - 1) * RowStep);
+        Vector2 targetSize = new Vector2(PortraitSize, PortraitSize + (count - 1) * RowStep);
+        if (standings.sizeDelta != targetSize) standings.sizeDelta = targetSize;
+
         // Keep the player in view even when a future race has more than six competitors.
         int start = Mathf.Clamp(PlayerPosition - MaxRows, 0, Mathf.Max(0, RacerCount - MaxRows));
+        nextWindow.Clear();
+        visibleSet.Clear();
         for (int slot = 0; slot < count; slot++)
         {
-            int rankIndex = start + slot;
-            var racer = ranking[rankIndex];
+            var racer = rankingBuffer[start + slot];
+            nextWindow.Add(racer);
+            visibleSet.Add(racer);
+        }
+
+        bool orderChanged = nextWindow.Count != displayedOrder.Count;
+        if (!orderChanged)
+        {
+            for (int i = 0; i < nextWindow.Count; i++)
+            {
+                if (nextWindow[i] != displayedOrder[i])
+                {
+                    orderChanged = true;
+                    break;
+                }
+            }
+        }
+        if (!orderChanged) return;
+
+        foreach (var kv in entries)
+        {
+            bool shouldBeActive = visibleSet.Contains(kv.Key);
+            if (kv.Value.Root.gameObject.activeSelf != shouldBeActive)
+                kv.Value.Root.gameObject.SetActive(shouldBeActive);
+        }
+
+        displayedOrder.Clear();
+        for (int slot = 0; slot < nextWindow.Count; slot++)
+        {
+            var racer = nextWindow[slot];
             if (!entries.TryGetValue(racer, out var entry))
             {
                 entry = CreateEntry(racer);
                 entries.Add(racer, entry);
             }
             bool isPlayer = racer == player;
-            entry.Root.gameObject.SetActive(true);
-            entry.PlayerOutline.SetActive(isPlayer);
+            if (!entry.Root.gameObject.activeSelf) entry.Root.gameObject.SetActive(true);
+            if (entry.PlayerOutline.activeSelf != isPlayer) entry.PlayerOutline.SetActive(isPlayer);
             entry.TargetY = -slot * RowStep;
             if (!entry.Placed)
             {

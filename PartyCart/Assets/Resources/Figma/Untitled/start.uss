@@ -1,19 +1,372 @@
-.menu-root { position: absolute; left: 0; right: 0; top: 0; bottom: 0; overflow: hidden; background-color: rgb(21,63,71); }
-.menu-background { position: absolute; left: 24%; right: 0; top: 0; bottom: 0; background-image: url("../../../_PartyCart/UI/MenuRaceBackdrop.jpg"); -unity-background-scale-mode: scale-and-crop; }
-.menu-rail { position: absolute; left: 0; top: 0; bottom: 0; width: 27.4%; background-color: rgb(21,63,71); }
-.menu-wordmark { position: absolute; left: 9%; right: 5%; top: 5.6%; font-size: 78px; white-space: nowrap; }
-.menu-ticket { position: absolute; left: 8.2%; right: 8.2%; bottom: 4.8%; height: 56%; padding: 30px; background-color: rgb(246,243,231); }
-.ticket-eyebrow { flex-direction: row; align-items: center; justify-content: space-between; border-bottom-width: 2px; border-bottom-color: rgb(21,63,71); padding-bottom: 23px; margin-bottom: 27px; }
-.ticket-eyebrow Label { font-size: 17px; margin: 0; padding: 0; letter-spacing: 1px; }
-.ticket-label { color: rgb(21,63,71); }
-.menu-play { height: 123px; font-size: 60px; -unity-text-align: middle-left; padding-left: 28px; }
-.menu-secondary { flex-direction: row; margin-top: 23px; }
-.menu-secondary-button { flex-grow: 1; flex-basis: 0; height: 88px; padding: 0; }
-.menu-shop { margin-right: 18px; }
-.menu-quit { height: 64px; min-height: 55px; background-color: rgba(0,0,0,0); color: rgb(21,63,71); border-width: 0; border-radius: 0; font-size: 21px; margin: 14px 0 17px 0; padding: 0; }
-.menu-quit:hover, .menu-quit:focus { background-color: rgb(225,232,215); }
-.ticket-footer { border-top-width: 2px; border-top-color: rgb(21,63,71); padding-top: 18px; flex-direction: row; align-items: center; justify-content: space-between; margin-top: auto; }
-.menu-status { font-size: 14px; white-space: normal; flex-grow: 1; flex-shrink: 1; margin: 0; padding: 0; }
-.ticket-barcode { font-size: 29px; letter-spacing: -2px; margin: 0 0 0 7px; padding: 0; }
-.car-caption { position: absolute; right: 3%; bottom: 5%; padding: 15px 24px; background-color: rgb(246,243,231); border-width: 3px; border-color: rgb(21,63,71); }
-.car-caption Label { margin: 0; padding: 0; font-size: 20px; letter-spacing: 1px; }
+.start-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: rgb(16, 106, 224);
+}
+
+/* ==================== 1. TITLE SCREEN ==================== */
+.title-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.title-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgb(214, 40, 18);
+}
+
+.title-sunburst {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: resource("PartyCart/UI/TitleSunburst");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.title-confetti {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.title-center-stage {
+    align-items: center;
+    justify-content: center;
+}
+
+.title-emblem-stack {
+    width: 440px;
+    height: 440px;
+    align-items: center;
+    justify-content: center;
+    margin-top: -32px;
+}
+
+.title-emblem {
+    width: 400px;
+    height: 400px;
+}
+
+.title-trophy {
+    position: absolute;
+    top: -34px;
+    width: 320px;
+    height: 430px;
+    background-image: resource("PartyCart/UI/TitleTrophy");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.title-logo-wrap {
+    margin-top: -112px;
+    align-items: center;
+    justify-content: center;
+}
+
+.title-logo-shadow {
+    position: absolute;
+    top: 12px;
+    font-size: 176px;
+    color: rgb(71, 20, 0);
+    letter-spacing: 4px;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+}
+
+.title-logo {
+    font-size: 176px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 4px;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+    -unity-text-outline-width: 6px;
+    -unity-text-outline-color: rgb(90, 28, 0);
+}
+
+.title-begin-button {
+    margin-top: 42px;
+    padding: 14px 44px;
+    min-height: 68px;
+    background-color: rgba(76, 12, 4, 0.45);
+    border-width: 4px;
+    border-color: rgb(255, 228, 77);
+    border-radius: 38px;
+    font-size: 38px;
+    letter-spacing: 2px;
+    color: rgb(255, 244, 163);
+    -unity-text-outline-width: 2.5px;
+    -unity-text-outline-color: rgb(89, 22, 0);
+}
+
+.title-begin-button:hover, .title-begin-button:focus {
+    background-color: rgb(255, 224, 59);
+    color: rgb(71, 20, 0);
+    -unity-text-outline-width: 0px;
+    border-color: rgb(255, 255, 255);
+    scale: 1.04 1.04;
+}
+
+/* ==================== 2. MAIN MENU HUB ==================== */
+.menu-root {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    overflow: hidden;
+    background-color: rgb(16, 106, 224);
+}
+
+.menu-background {
+    position: absolute;
+    left: 0;
+    right: 28%;
+    top: 0;
+    bottom: 0;
+    background-image: url("../../../_PartyCart/UI/MenuRaceBackdrop.jpg");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.menu-brand-stack {
+    position: absolute;
+    left: 46px;
+    top: 28px;
+    align-items: flex-start;
+}
+
+.menu-wordmark {
+    font-size: 86px;
+    white-space: nowrap;
+}
+
+.menu-rail {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 44%;
+    padding: 120px 58px 36px 104px;
+    justify-content: center;
+}
+
+.menu-nav-stack {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.hub-nav-btn {
+    height: 84px;
+    min-height: 84px;
+    margin-bottom: 20px;
+    padding-left: 34px;
+    padding-right: 24px;
+    background-color: rgba(6, 52, 132, 0.70);
+    color: rgb(214, 238, 255);
+    border-width: 0;
+    border-bottom-width: 6px;
+    border-bottom-color: rgba(5, 32, 86, 0.55);
+    border-radius: 12px;
+    font-size: 40px;
+    letter-spacing: 1.5px;
+    -unity-text-align: middle-left;
+}
+
+.hub-nav-btn:hover {
+    background-color: rgb(235, 247, 255);
+    color: rgb(11, 57, 130);
+    border-bottom-color: rgb(10, 66, 156);
+    translate: -18px 0;
+}
+
+.hub-nav-btn:focus {
+    background-color: rgb(255, 255, 255);
+    color: rgb(11, 57, 130);
+    border-bottom-color: rgb(10, 66, 156);
+    translate: -24px 0;
+}
+
+.hub-nav-btn--primary {
+    height: 98px;
+    min-height: 98px;
+    font-size: 48px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(11, 57, 130);
+    border-bottom-width: 8px;
+    border-bottom-color: rgb(10, 66, 156);
+    translate: -22px 0;
+}
+
+.hub-nav-btn--primary:hover, .hub-nav-btn--primary:focus {
+    background-color: rgb(255, 224, 59);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+    translate: -28px 0;
+}
+
+.menu-status {
+    font-size: 16px;
+    color: rgb(255, 240, 148);
+    white-space: normal;
+    min-height: 22px;
+    -unity-text-align: middle-right;
+}
+
+/* ==================== 3. LOADING SCREEN ==================== */
+.loading-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    justify-content: space-between;
+    padding: 50px 64px;
+    background-color: rgb(8, 30, 78);
+}
+
+.loading-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-image: url("../../../_PartyCart/UI/Selection/Map_HutanSakura.jpg");
+    -unity-background-scale-mode: scale-and-crop;
+}
+
+.loading-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background-color: rgba(8, 30, 78, 0.48);
+}
+
+.loading-header {
+    align-items: flex-start;
+}
+
+.loading-kicker {
+    padding: 8px 24px;
+    background-color: rgb(239, 68, 68);
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(153, 27, 27);
+    border-radius: 12px;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    color: rgb(255, 255, 255);
+}
+
+.loading-track-name {
+    margin-top: 10px;
+    font-size: 92px;
+    color: rgb(255, 255, 255);
+    letter-spacing: 2.5px;
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(9, 53, 130);
+}
+
+.loading-pills {
+    flex-direction: row;
+    margin-top: 12px;
+}
+
+.loading-pill {
+    padding: 8px 22px;
+    border-radius: 22px;
+    font-size: 21px;
+    letter-spacing: 1px;
+    margin-right: 12px;
+    border-bottom-width: 4px;
+}
+
+.loading-pill--white {
+    background-color: rgb(255, 255, 255);
+    border-bottom-color: rgb(10, 66, 156);
+    color: rgb(11, 57, 130);
+}
+
+.loading-pill--gold {
+    background-color: rgb(255, 196, 0);
+    border-bottom-color: rgb(184, 98, 0);
+    color: rgb(63, 27, 0);
+}
+
+.loading-bottom {
+    justify-content: flex-end;
+}
+
+.loading-tip-card {
+    max-width: 880px;
+    padding: 22px 30px;
+    margin-bottom: 22px;
+    background-color: rgba(12, 82, 198, 0.90);
+    border-radius: 20px;
+}
+
+.loading-tip-title {
+    font-size: 30px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.loading-tip-text {
+    font-size: 21px;
+    color: rgb(255, 255, 255);
+    white-space: normal;
+}
+
+.loading-bar-shell {
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 18px;
+    background-color: rgba(7, 28, 76, 0.90);
+    border-radius: 40px;
+}
+
+.loading-bar-track {
+    flex-grow: 1;
+    height: 32px;
+    background-color: rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    overflow: hidden;
+    margin-right: 22px;
+}
+
+.loading-bar-fill {
+    width: 10%;
+    height: 100%;
+    background-color: rgb(255, 212, 42);
+    border-radius: 18px;
+}
+
+.loading-bar-text {
+    min-width: 230px;
+    font-size: 32px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 1.5px;
+    -unity-text-align: middle-right;
+    padding-right: 10px;
+}

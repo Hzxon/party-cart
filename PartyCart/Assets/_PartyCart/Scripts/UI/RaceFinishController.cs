@@ -20,10 +20,13 @@ public sealed class RaceFinishController : MonoBehaviour
     private ScrollView rankingList;
     private Label winnerName;
     private Label playerPlace;
+    private Label coinBreakdown;
     private Label totalTime;
     private Label bestLap;
+    private Label coinsEarned;
     private Label raceStatus;
     private Button replayButton;
+    private Button shopButton;
     private Button menuButton;
     private RaceProgressTracker player;
     private RaceFinishCamera finishCamera;
@@ -35,6 +38,8 @@ public sealed class RaceFinishController : MonoBehaviour
     private float shownAt;
     private float nextRefresh;
     private bool loading;
+    private bool rewardGranted;
+    private PartyCartRaceReward raceReward;
     private CursorLockMode previousCursorLock;
     private bool previousCursorVisible;
 
@@ -79,18 +84,22 @@ public sealed class RaceFinishController : MonoBehaviour
             enabled = false;
             return;
         }
-        if (menuFont != null) screen.style.unityFontDefinition = FontDefinition.FromFont(menuFont);
         screen.style.display = DisplayStyle.None;
         paper = screen.Q("results-paper");
+        PartyCartArcadeVisuals.AttachDiagonalBluePanel(paper, 96f, true);
         rankingList = screen.Q<ScrollView>("ranking-list");
         winnerName = screen.Q<Label>("winner-name");
         playerPlace = screen.Q<Label>("player-place");
+        coinBreakdown = screen.Q<Label>("coin-breakdown");
         totalTime = screen.Q<Label>("total-time");
         bestLap = screen.Q<Label>("best-lap");
+        coinsEarned = screen.Q<Label>("coins-earned");
         raceStatus = screen.Q<Label>("race-status");
         replayButton = screen.Q<Button>("replay-button");
+        shopButton = screen.Q<Button>("shop-button");
         menuButton = screen.Q<Button>("menu-button");
         replayButton.clicked += Replay;
+        if (shopButton != null) shopButton.clicked += GoToShop;
         menuButton.clicked += ReturnToMenu;
     }
 
@@ -107,10 +116,6 @@ public sealed class RaceFinishController : MonoBehaviour
             ShowResults();
         }
 
-        float progress = Mathf.Clamp01((Time.unscaledTime - shownAt) / 0.65f);
-        float ease = 1f - Mathf.Pow(1f - progress, 3f);
-        screen.style.opacity = ease;
-        paper.style.translate = new Translate(new Length(0f), new Length((1f - ease) * 65f), 0f);
         screen.EnableInClassList("compact", screen.resolvedStyle.width < 1750f);
 
         if (Time.unscaledTime >= nextRefresh)
@@ -138,7 +143,9 @@ public sealed class RaceFinishController : MonoBehaviour
         }
         screen.style.display = DisplayStyle.Flex;
         screen.style.opacity = 0f;
-        screen.Q<Label>("lap-count").text = lapManager.TotalLaps + " LAP";
+        PartyCartUIiTweenAnimator.AnimateFadeIn(screen, 0.45f);
+        PartyCartUIiTweenAnimator.AnimateSlideFadeIn(paper, 0.58f, 65f);
+        screen.Q<Label>("lap-count").text = lapManager.TotalLaps + (lapManager.TotalLaps > 1 ? " LAPS" : " LAP");
         finishCamera.Present(Winner.transform);
         RefreshResults();
     }
@@ -157,11 +164,30 @@ public sealed class RaceFinishController : MonoBehaviour
             }
         }
 
-        winnerName.text = Winner == player ? "KAMU JUARA!" : "JUARA: " + Winner.DisplayName.ToUpperInvariant();
+        winnerName.text = Winner == player ? "YOU WIN!" : "WINNER: " + Winner.DisplayName.ToUpperInvariant();
         int playerIndex = ranking.IndexOf(player);
-        playerPlace.text = playerIndex >= 0 ? "POSISIMU  " + (playerIndex + 1) + " / " + ranking.Count : "FINISH";
+        int placeNumber = playerIndex >= 0 ? playerIndex + 1 : ranking.Count;
+        playerPlace.text = playerIndex >= 0 ? "YOUR PLACE  " + placeNumber + " / " + ranking.Count : "FINISH";
         totalTime.text = FormatTime(player.FinishedAt - RaceCountdownController.StartedAt);
         bestLap.text = FormatTime(lapManager.BestLapSeconds);
+
+        if (!rewardGranted)
+        {
+            rewardGranted = true;
+            var driver = player.GetComponent<FungsiGerak>();
+            var inv = player.GetComponent<PartyCartRacerInventory>();
+            var rec = player.GetComponent<PartyCartPlayerRecovery>();
+            int drifts = driver != null ? driver.MiniBoostCount : 0;
+            int bombHits = inv != null ? inv.BombHitsDealt : 0;
+            int shieldBlocks = inv != null ? inv.ShieldsBroken : 0;
+            int resets = rec != null ? rec.ResetCount : 0;
+            bool playerDnf = didNotFinish.Contains(player) || !player.FinishRecorded;
+            raceReward = PartyCartEconomy.GrantRaceReward(placeNumber, playerDnf, drifts, bombHits, shieldBlocks, resets);
+        }
+
+        if (coinsEarned != null) coinsEarned.text = "+" + raceReward.TotalCoins;
+        if (coinBreakdown != null)
+            coinBreakdown.text = raceReward.BreakdownText + "   |   WALLET: " + raceReward.NewBalance + " COINS";
         int finishedCount = 0;
         for (int i = 0; i < ranking.Count; i++)
         {
@@ -172,15 +198,15 @@ public sealed class RaceFinishController : MonoBehaviour
             row.Root.EnableInClassList("racer-row--player", racer == player);
             row.Root.EnableInClassList("racer-row--winner", racer == Winner);
             row.Position.text = (i + 1).ToString("00");
-            row.Name.text = racer == player ? "KAMU" : racer.DisplayName;
-            row.Root.tooltip = racer.DisplayName + (racer == Winner ? " - Juara pertama" : string.Empty);
+            row.Name.text = racer == player ? "YOU" : racer.DisplayName.ToUpperInvariant();
+            row.Root.tooltip = racer.DisplayName + (racer == Winner ? " - 1st Place" : string.Empty);
             if (didNotFinish.Contains(racer)) row.Time.text = "DNF";
             else if (racer.FinishRecorded)
             {
                 finishedCount++;
                 row.Time.text = FormatTime(racer.FinishedAt - RaceCountdownController.StartedAt);
             }
-            else row.Time.text = ResultsFinal ? "DNF" : "BALAP";
+            else row.Time.text = ResultsFinal ? "DNF" : "RACING";
             row.Paint.style.backgroundColor = VehiclePaint(racer);
         }
         for (int i = ranking.Count; i < rows.Count; i++) rows[i].Root.style.display = DisplayStyle.None;
@@ -188,21 +214,33 @@ public sealed class RaceFinishController : MonoBehaviour
         {
             int remaining = Mathf.Max(0, Mathf.CeilToInt(remainingRacersTimeout - (Time.unscaledTime - shownAt)));
             raceStatus.text = ResultsFinal
-                ? (allFinished ? "Semua pembalap sudah finish." : "Waktu habis. Pembalap tersisa: DNF.")
-                : "Finish " + finishedCount + " / " + ranking.Count + "  |  Menunggu " + remaining + " dtk";
+                ? (allFinished ? "All racers have finished." : "Time's up. Remaining racers: DNF.")
+                : "Finished " + finishedCount + " / " + ranking.Count + "  |  Waiting " + remaining + "s";
         }
     }
 
     private ResultRow CreateRow()
     {
-        var row = new ResultRow { Root = new VisualElement(), Paint = new VisualElement(),
-            Position = new Label(), Name = new Label(), Time = new Label() };
+        var row = new ResultRow
+        {
+            Root = new VisualElement(),
+            Paint = new VisualElement(),
+            Position = new Label(),
+            Name = new Label(),
+            Time = new Label()
+        };
         row.Root.AddToClassList("racer-row");
         row.Position.AddToClassList("racer-position");
+        row.Position.AddToClassList("pit-title");
         row.Paint.AddToClassList("racer-paint");
         row.Name.AddToClassList("racer-name");
+        row.Name.AddToClassList("pit-title");
         row.Time.AddToClassList("racer-time");
-        row.Root.Add(row.Position); row.Root.Add(row.Paint); row.Root.Add(row.Name); row.Root.Add(row.Time);
+        row.Time.AddToClassList("pit-title");
+        row.Root.Add(row.Position);
+        row.Root.Add(row.Paint);
+        row.Root.Add(row.Name);
+        row.Root.Add(row.Time);
         rankingList.Add(row.Root);
         return row;
     }
@@ -235,11 +273,25 @@ public sealed class RaceFinishController : MonoBehaviour
     private void Replay()
     {
         if (loading) return;
+        PartyCartUISfxManager.PlayPrimary();
         var scene = SceneManager.GetActiveScene();
         LoadScene(scene.path);
     }
 
-    private void ReturnToMenu() => LoadScene(mainMenuScene);
+    private void GoToShop()
+    {
+        if (loading) return;
+        PartyCartUISfxManager.PlaySelect(1.04f);
+        PartyCartStartMenu.PendingOpenShop = true;
+        LoadScene(mainMenuScene);
+    }
+
+    private void ReturnToMenu()
+    {
+        if (!loading) PartyCartUISfxManager.PlayBack();
+        PartyCartStartMenu.PendingOpenShop = false;
+        LoadScene(mainMenuScene);
+    }
 
     private void LoadScene(string sceneName)
     {
@@ -251,8 +303,9 @@ public sealed class RaceFinishController : MonoBehaviour
         }
         loading = true;
         replayButton.SetEnabled(false);
+        shopButton?.SetEnabled(false);
         menuButton.SetEnabled(false);
-        raceStatus.text = "Memuat...";
+        raceStatus.text = "Loading...";
         Time.timeScale = 1f;
         SceneManager.LoadSceneAsync(sceneName);
     }
@@ -260,6 +313,7 @@ public sealed class RaceFinishController : MonoBehaviour
     private void OnDisable()
     {
         if (replayButton != null) replayButton.clicked -= Replay;
+        if (shopButton != null) shopButton.clicked -= GoToShop;
         if (menuButton != null) menuButton.clicked -= ReturnToMenu;
         if (finishCamera != null) finishCamera.Restore();
         foreach (var hud in hiddenHUDs) if (hud != null) hud.enabled = true;

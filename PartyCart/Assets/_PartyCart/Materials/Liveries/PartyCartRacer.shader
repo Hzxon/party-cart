@@ -10,6 +10,7 @@ Shader "Party Cart/Racer Materials"
         _GloveColor("Fabric gloves", Color) = (.9,.85,.7,1)
         _StripeColor("Racing stripe and placket", Color) = (.9,.85,.7,1)
         _MetalPot("Steel pot", Range(0,1)) = 0
+        [HideInInspector] _CarType("Car Type (0=PotHead, 1=Cardboard, 2=Robber)", Float) = 0
         [HideInInspector] _ModelOffset("Model offset for separated liners", Vector) = (0,0,0,0)
         [HideInInspector] _FenderPart("Separated liner", Float) = 0
         [HideInInspector] _BaseMap("Base Map", 2D) = "white" {}
@@ -29,6 +30,7 @@ Shader "Party Cart/Racer Materials"
             half _MetalPot, _Cutoff, _Surface;
             float4 _ModelOffset;
             half _FenderPart;
+            half _CarType;
         CBUFFER_END
         ENDHLSL
         Pass
@@ -78,8 +80,71 @@ Shader "Party Cart/Racer Materials"
             }
             // Mesh-local coordinates keep the finish attached to the car at every native mesh LOD.
             // The original atlas has overlapping islands; no old color or UV edge is sampled here.
+            int RegionCardboard(float3 p, half3 n)
+            {
+                p.y -= .264;
+                float ax = abs(p.x);
+                if (p.y > .08 && p.z > -.62)
+                {
+                    if (ax < .048 && (p.y > .72 || (p.y > .58 && abs(p.z + .24) > .25))) return 2;
+                    if (p.y < .122) return 3;
+                    return 9;
+                }
+                if (p.z < -.63 && p.y > -.24) return ax > .41 ? 1 : ax < .06 ? 2 : 3;
+                float3 grip = float3((ax - .165) / .068, (p.y + .075) / .068, (p.z - .135) / .078);
+                if (dot(grip, grip) < 1) return 8;
+                if (p.z > .04 && p.z < .30 && p.y > -.28 && p.y < .02 && ax < .22)
+                    return (ax > .09 || p.y > -.08) ? 13 : 12;
+                if (p.z > -.46 && p.z < .12 && p.y > -.42 && p.y <= .08 && (ax < .27 || (p.y > -.24 && ax < .34)))
+                    return (p.z > -.25 && ax < .032 && p.y > -.35) ? 6 : 5;
+                if (p.z > -.22 && p.z < .38 && p.y > -.62 && p.y <= -.42 && ax < .23) return 7;
+                if (p.z > -.62 && p.z < -.34 && p.y > -.52 && p.y < -.05 && ax < .27) return 4;
+                if (ax > .275 && p.y > -.55 && p.y < -.21 && p.z > -.45 && p.z < .65 && (p.y > -.42 || ax > .34)) return 3;
+                if (ax < .058 && p.z > .32 && n.y > -.15) return 2;
+                if (p.y < -.68 || (p.z > .88 && p.y < -.58)) return 1;
+                return 0;
+            }
+            int RegionRobber(float3 p, half3 n)
+            {
+                p.y -= .101;
+                float ax = abs(p.x);
+                if (p.y > .07 && p.z > -.42 && p.z < .18 && ax < .28)
+                {
+                    if (p.z > .03 && n.z > .25)
+                    {
+                        float deye = length(float2((ax - .082) / .050, (p.y - .375) / .044));
+                        if (deye < .42) return 14;
+                        if (deye < 1.0) return 8;
+                        if (ax < .052 && p.y > .195 && p.y < .242 && p.z > .065) return 8;
+                    }
+                    if (p.y < .135) return 3;
+                    return 9;
+                }
+                if (p.z > .14 && p.z < .38 && p.y > -.15 && p.y < .07 && ax < .38)
+                    return (ax < .29 && p.y > -.12 && p.y < .015) ? 12 : 3;
+                float3 grip = float3((ax - .145) / .065, (p.y + .095) / .065, (p.z - .075) / .075);
+                if (dot(grip, grip) < 1) return 8;
+                if (p.z > .01 && p.z < .20 && p.y > -.22 && p.y < -.02 && ax < .20) return 13;
+                if (p.z > -.36 && p.z < .08 && p.y > -.26 && p.y <= .07 && ax < .33)
+                    return frac((p.y + .5) * 16.0) < .45 ? 6 : 5;
+                if (p.z > -.75 && p.z < -.32 && p.y > -.22 && p.y < .02 && ax < .35) return 4;
+                if (p.z > .82 && p.y > -.52)
+                {
+                    float dl = length(float2(ax - .355, p.y + .31));
+                    if (dl < .065) return 14;
+                    if (dl < .090) return 2;
+                    float dg = length(float2(ax / .23, (p.y + .385) / .075));
+                    if (dg < 1.0) return fmod(floor(ax * 45.0), 2.0) < .5 ? 14 : 12;
+                }
+                if ((p.z > .90 || p.z < -.90) && p.y > -.56 && p.y < -.42) return 12;
+                if (ax > .46 && p.y < -.24) return 3;
+                if (p.y < -.54) return 1;
+                return 0;
+            }
             int Region(float3 p, half3 n)
             {
+                if (_CarType > 1.5) return RegionRobber(p, n);
+                if (_CarType > 0.5) return RegionCardboard(p, n);
                 float ax=abs(p.x);
                 if(_FenderPart>.5 && ax>.415) return 1;
                 if(p.y>.282 && p.z>-.67)

@@ -15,7 +15,7 @@ public class MudSlip : MonoBehaviour
         if (Time.time - lastTriggerTime < cooldown) return;
 
         Rigidbody carRb = other.GetComponentInParent<Rigidbody>();
-        if (carRb != null && (other.CompareTag("Player") || carRb.gameObject.name == "Mobil"))
+        if (carRb != null && (other.CompareTag("Player") || carRb.gameObject.name == "Mobil" || carRb.GetComponent<RaceProgressTracker>() != null))
         {
             lastTriggerTime = Time.time;
 

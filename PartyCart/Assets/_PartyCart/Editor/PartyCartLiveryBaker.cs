@@ -36,7 +36,7 @@ public static class PartyCartLiveryBaker
         mat.shader = shader;
         mat.shaderKeywords = Array.Empty<string>();
         mat.SetTexture("_BaseMap", null);
-        mat.SetVector("_ModelOffset", Vector4.zero); mat.SetFloat("_FenderPart", 0);
+        mat.SetVector("_ModelOffset", Vector4.zero); mat.SetFloat("_FenderPart", 0); mat.SetFloat("_CarType", 0);
         mat.SetColor("_BaseColor", Hex(paint)); mat.SetColor("_TrimColor", Hex(trim));
         mat.SetColor("_AccentColor", Hex(accent)); mat.SetColor("_JacketColor", Hex(jacket));
         mat.SetColor("_PotColor", Hex(pot)); mat.SetColor("_GloveColor", Hex(gloves)); mat.SetColor("_StripeColor", Hex(stripe));

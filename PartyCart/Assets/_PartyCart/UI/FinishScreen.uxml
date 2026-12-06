@@ -2,20 +2,41 @@
     <Style src="PitPassTheme.uss" />
     <Style src="FinishScreen.uss" />
     <ui:VisualElement name="finish-screen" class="finish-screen pit-pass" picking-mode="Ignore">
-        <ui:Label text="PARTY CART" class="brand pit-wordmark pit-title" picking-mode="Ignore" />
+        <!-- LEFT CELEBRATION OVERLAY (Leaves 3D Winner Camera Open!) -->
         <ui:VisualElement class="winner-info" picking-mode="Ignore">
-            <ui:Label text="FINISH!" class="finish-title pit-title" />
-            <ui:Label name="winner-name" text="" class="winner-name pit-title" />
-            <ui:Label name="player-place" text="" class="player-place" />
+            <ui:Label text="FINISH!" class="finish-title pit-title" picking-mode="Ignore" />
+            <ui:Label name="winner-name" text="" class="winner-name pit-title" picking-mode="Ignore" />
+            <ui:Label name="player-place" text="" class="player-place arcade-sub" picking-mode="Ignore" />
         </ui:VisualElement>
+
+        <!-- FLOATING TIME & COINS SUMMARY -->
         <ui:VisualElement class="race-stats" picking-mode="Ignore">
-            <ui:VisualElement class="stat"><ui:Label text="WAKTU KAMU" class="stat-label" /><ui:Label name="total-time" text="--:--.--" class="stat-value" /></ui:VisualElement>
-            <ui:VisualElement class="stat stat-best"><ui:Label text="LAP TERBAIK" class="stat-label" /><ui:Label name="best-lap" text="--:--.--" class="stat-value" /></ui:VisualElement>
+            <ui:VisualElement class="stat"><ui:Label text="YOUR TIME" class="stat-label arcade-sub" /><ui:Label name="total-time" text="--:--.--" class="stat-value pit-title" /></ui:VisualElement>
+            <ui:VisualElement class="stat stat-best"><ui:Label text="BEST LAP" class="stat-label arcade-sub" /><ui:Label name="best-lap" text="--:--.--" class="stat-value stat-value-cyan pit-title" /></ui:VisualElement>
+            <ui:VisualElement class="stat stat-best"><ui:Label text="COINS" class="stat-label arcade-sub" /><ui:Label name="coins-earned" text="+0" class="stat-value stat-value-coins pit-title" /></ui:VisualElement>
         </ui:VisualElement>
+
+        <!-- RIGHT DIAGONAL BRIGHT CTR RESULTS PANEL -->
         <ui:VisualElement name="results-paper" class="results-paper">
-            <ui:VisualElement class="paper-header" picking-mode="Ignore"><ui:Label text="CATATAN PANITIA" class="paper-kicker" /><ui:Label text="HASIL&#10;BALAP" class="paper-title pit-title" /><ui:Label name="lap-count" text="" class="lap-count" /></ui:VisualElement>
-            <ui:VisualElement class="ranking-panel"><ui:VisualElement class="column-head" picking-mode="Ignore"><ui:Label text="POS / PESERTA" class="name-heading" /><ui:Label text="WAKTU" class="time-heading" /></ui:VisualElement><ui:ScrollView name="ranking-list" class="ranking-list" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" /></ui:VisualElement>
-            <ui:VisualElement class="result-footer"><ui:Label name="race-status" text="" class="race-status" /><ui:Button name="replay-button" text="BALAP LAGI      ↗" class="pit-button pit-replay replay-button" /><ui:Button name="menu-button" text="MENU" class="pit-button menu-button" /></ui:VisualElement>
+            <ui:VisualElement class="paper-header" picking-mode="Ignore">
+                <ui:Label text="RACE RESULTS" class="paper-title pit-title" picking-mode="Ignore" />
+                <ui:Label name="lap-count" text="" class="lap-count arcade-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="ranking-panel">
+                <ui:ScrollView name="ranking-list" class="ranking-list" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="reward-summary-card" picking-mode="Ignore">
+                <ui:Label name="coin-breakdown" text="" class="coin-breakdown arcade-sub" picking-mode="Ignore" />
+                <ui:Label name="race-status" text="" class="race-status arcade-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="result-footer">
+                <ui:Button name="replay-button" text="RACE AGAIN" class="pit-button pit-replay pit-title replay-button" />
+                <ui:Button name="shop-button" text="GARAGE SHOP" class="pit-button pit-primary pit-title shop-button" />
+                <ui:Button name="menu-button" text="MAIN MENU" class="pit-button pit-title menu-button" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,90 +1,1254 @@
-.race-setup { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: none; flex-direction: row; overflow: hidden; background-color: rgb(246,243,231); }
-.race-setup Label { margin: 0; padding: 0; }
-.setup-rail { width: 27.4%; flex-shrink: 0; background-color: rgb(21,63,71); color: rgb(246,243,231); padding: 45px 43px 35px; }
-.setup-wordmark { font-size: 78px; white-space: nowrap; }
-.setup-subtitle { font-size: 18px; letter-spacing: 2px; margin-top: 17px; }
-.setup-title { font-size: 96px; margin-top: 48px; margin-bottom: 44px; color: rgb(246,243,231); }
-.race-setup.is-character .setup-title { font-size: 80px; white-space: normal; }
-.setup-ticket { margin-top: auto; background-color: rgb(246,243,231); color: rgb(21,63,71); padding: 30px; }
-.setup-ticket-header { flex-direction: row; justify-content: space-between; align-items: center; border-bottom-width: 2px; border-bottom-color: rgb(21,63,71); padding-bottom: 24px; margin-bottom: 28px; }
-.setup-ticket-header Label { font-size: 17px; }
-.setup-selected-label { font-size: 17px; letter-spacing: 1px; margin-bottom: 15px; }
-.setup-selection-summary { flex-direction: row; align-items: center; }
-.setup-selected-info { flex-grow: 1; flex-shrink: 1; }
-.setup-selected-name { font-size: 59px; white-space: normal; }
-.setup-selected-check { font-size: 18px; margin-top: 19px; }
-.setup-portrait { width: 115px; height: 130px; margin-right: 20px; flex-shrink: 0; border-width: 2px; border-color: rgb(21,63,71); background-color: rgb(246,243,231); }
-.race-setup.is-character .setup-selected-name { font-size: 49px; }
-.setup-map-confirmation { margin-top: 27px; padding-top: 23px; border-top-width: 2px; border-top-color: rgb(21,63,71); flex-direction: row; justify-content: space-between; align-items: center; }
-.setup-map-confirmation Label { font-size: 17px; }
-.setup-confirmed-map { flex-shrink: 1; white-space: normal; -unity-text-align: middle-right; margin-left: 12px; }
-.setup-status { font-size: 17px; white-space: normal; color: rgb(162,61,33); margin-top: 13px; }
-.setup-continue { min-height: 100px; height: 100px; font-size: 54px; margin-top: 30px; padding-left: 22px; padding-right: 15px; -unity-text-align: middle-left; white-space: nowrap; }
-.setup-back { color: rgb(246,243,231); background-color: rgba(0,0,0,0); border-width: 0; border-radius: 0; margin: 24px 0 0; padding: 0; font-size: 19px; height: 39px; min-height: 39px; -unity-text-align: middle-left; }
-.setup-back:hover, .setup-back:focus { color: rgb(233,240,89); background-color: rgba(0,0,0,0); }
-.setup-content { flex-grow: 1; flex-shrink: 1; min-width: 0; position: relative; }
-.setup-hero { flex-grow: 1; flex-shrink: 1; min-height: 150px; overflow: hidden; position: relative; background-color: rgb(246,243,231); }
-.setup-preview { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
-.setup-preview-tag { position: absolute; left: 45px; top: 48px; padding: 17px 24px; border-width: 3px; border-color: rgb(21,63,71); background-color: rgb(246,243,231); font-size: 20px; letter-spacing: 1px; }
-.setup-character-heading { position: absolute; left: 50px; top: 48px; }
-.setup-eyebrow { font-size: 18px; letter-spacing: 2px; }
-.setup-character-name { font-size: 112px; margin-top: 13px; }
-.setup-map-nameplate { position: absolute; left: 45px; right: 45px; bottom: 42px; padding: 23px 30px; border-width: 3px; border-color: rgb(21,63,71); background-color: rgb(246,243,231); flex-direction: row; align-items: center; justify-content: space-between; }
-.setup-map-name { font-size: 65px; flex-grow: 1; flex-shrink: 1; white-space: normal; margin-right: 20px; }
-.setup-map-nameplate > Label { font-size: 19px; }
-.setup-map-nameplate > .setup-map-name { font-size: 65px; }
-.setup-route-host { width: 115px; height: 115px; margin-left: 25px; flex-shrink: 0; }
-.setup-route-drawing { flex-grow: 1; }
-.setup-catalog { flex-shrink: 0; height: 300px; padding: 23px 35px 32px; border-top-width: 3px; border-top-color: rgb(21,63,71); background-color: rgb(246,243,231); }
-.setup-catalog-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 19px; min-height: 32px; }
-.setup-catalog-caption { flex-direction: row; align-items: center; }
-.setup-catalog-caption Label { font-size: 19px; margin-right: 17px; }
-.setup-see-all { font-size: 19px; padding: 4px 0; margin: 0; min-height: 32px; color: rgb(21,63,71); background-color: rgba(0,0,0,0); border-width: 0; border-bottom-width: 2px; border-color: rgb(21,63,71); border-radius: 0; }
-.setup-see-all:hover { background-color: rgb(233,240,89); }
-.setup-choices-row { flex-direction: row; flex-grow: 1; min-height: 0; align-items: center; }
-.setup-page-button { width: 53px; height: 82px; margin: 0; padding: 0; font-size: 49px; border-width: 2px; border-color: rgb(21,63,71); border-radius: 0; background-color: rgba(0,0,0,0); color: rgb(21,63,71); flex-shrink: 0; }
-.setup-page-button:hover { background-color: rgb(233,240,89); }
-.setup-page-button:disabled { opacity: 0.3; }
-.setup-choices { flex-grow: 1; flex-shrink: 1; flex-direction: row; margin: 0 17px; min-width: 0; }
-.race-setup.single-page .setup-choices { margin-left: 0; margin-right: 0; }
-.setup-choice { margin: 0; margin-right: 16px; padding: 0; background-color: rgb(246,243,231); color: rgb(21,63,71); border-width: 2px; border-color: rgb(21,63,71); border-radius: 0; overflow: hidden; flex-shrink: 1; }
-.setup-choice:hover { border-color: rgb(232,108,74); }
-.setup-choice:focus { border-color: rgb(232,108,74); }
-.setup-choice.is-selected { border-width: 4px; border-color: rgb(21,63,71); }
-.setup-choice-image { height: 118px; min-height: 0; flex-shrink: 1; width: 100%; border-bottom-width: 2px; border-bottom-color: rgb(21,63,71); }
-.setup-choice-label { padding: 9px 11px; font-size: 30px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; -unity-text-align: middle-left; }
-.setup-choice.is-selected .setup-choice-label { background-color: rgb(233,240,89); }
-.setup-choice-check { position: absolute; top: 0; right: 0; width: 38px; height: 36px; font-size: 23px; -unity-text-align: middle-center; color: rgb(21,63,71); background-color: rgb(233,240,89); border-left-width: 2px; border-bottom-width: 2px; border-color: rgb(21,63,71); }
-.race-setup.is-character .setup-choice-label { font-size: 26px; -unity-text-align: middle-center; }
-.setup-race-stripe { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background-color: rgb(21,63,71); }
-.setup-overlay { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: none; background-color: rgb(246,243,231); padding: 45px; }
-.setup-overlay-header { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 34px; }
-.setup-overlay-header > Label { font-size: 73px; }
-.setup-close-overlay { min-height: 65px; font-size: 21px; padding: 10px 21px; margin: 0; color: rgb(21,63,71); border-width: 2px; border-color: rgb(21,63,71); background-color: rgb(246,243,231); border-radius: 0; }
-.setup-close-overlay:hover { background-color: rgb(233,240,89); }
-.setup-all-scroll { flex-grow: 1; min-height: 0; }
-.setup-all-choices { flex-direction: row; flex-wrap: wrap; }
-.setup-all-choices .setup-choice { margin-bottom: 24px; }
-.setup-all-choices .setup-choice-image { height: 165px; }
-.race-setup.compact .setup-rail { padding: 28px; }
-.race-setup.compact .setup-wordmark { font-size: 65px; }
-.race-setup.compact .setup-subtitle { font-size: 16px; }
-.race-setup.compact .setup-title { font-size: 76px; margin-top: 26px; margin-bottom: 28px; }
-.race-setup.compact.is-character .setup-title { font-size: 64px; }
-.race-setup.compact .setup-ticket { padding: 23px; }
-.race-setup.compact .setup-ticket-header { padding-bottom: 16px; margin-bottom: 20px; }
-.race-setup.compact .setup-ticket-header Label { font-size: 15px; }
-.race-setup.compact .setup-selected-name { font-size: 46px; }
-.race-setup.compact.is-character .setup-selected-name { font-size: 39px; }
-.race-setup.compact .setup-portrait { width: 83px; height: 101px; margin-right: 13px; }
-.race-setup.compact .setup-continue { height: 82px; min-height: 82px; font-size: 42px; margin-top: 22px; }
-.race-setup.compact .setup-map-confirmation { padding-top: 17px; margin-top: 20px; }
-.race-setup.compact .setup-map-confirmation Label { font-size: 15px; }
-.race-setup.compact .setup-catalog { height: 245px; padding: 17px 23px 26px; }
-.race-setup.compact .setup-choice-image { height: 92px; }
-.race-setup.compact .setup-choice-label { font-size: 25px; }
-.race-setup.compact.is-character .setup-choice-label { font-size: 22px; }
-.race-setup.compact .setup-character-name { font-size: 90px; }
-.race-setup.compact .setup-map-nameplate { left: 27px; right: 27px; bottom: 28px; padding: 18px 23px; }
-.race-setup.compact .setup-map-nameplate > .setup-map-name { font-size: 49px; }
-.race-setup.compact .setup-route-host { width: 85px; height: 85px; margin-left: 18px; }
+.race-setup {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    overflow: hidden;
+    background-color: rgb(22, 124, 240);
+}
+
+.setup-backdrop {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.setup-title {
+    position: absolute;
+    left: 52px;
+    top: 30px;
+    font-size: 64px;
+    color: rgb(255, 255, 255);
+    letter-spacing: 2px;
+    -unity-text-outline-width: 3.5px;
+    -unity-text-outline-color: rgb(9, 53, 130);
+    white-space: nowrap;
+}
+
+/* ==================== LEFT OPEN STAGE ==================== */
+.setup-left-column {
+    position: absolute;
+    left: 52px;
+    top: 118px;
+    width: 52%;
+    bottom: 36px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.setup-hero {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 200px;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 24px;
+}
+
+.race-setup.is-character .setup-hero {
+    overflow: visible;
+}
+
+.setup-turntable-disc {
+    position: absolute;
+    bottom: 6px;
+    width: 540px;
+    height: 86px;
+    display: none;
+}
+
+.race-setup.is-character .setup-turntable-disc {
+    display: flex;
+}
+
+.setup-preview {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+}
+
+.race-setup.is-character .setup-preview {
+    left: 4%;
+    right: 4%;
+    top: 0;
+    bottom: 10px;
+}
+
+/* Centered Lock + Price Overlay for Locked Vehicles */
+.setup-hero-lock {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    display: none;
+}
+
+.setup-lock-icon {
+    width: 48px;
+    height: 48px;
+    background-image: resource("PartyCart/UI/LockIcon");
+    -unity-background-scale-mode: scale-to-fit;
+    margin-bottom: 6px;
+}
+
+.setup-lock-icon--lg {
+    width: 86px;
+    height: 86px;
+    margin-bottom: 10px;
+}
+
+.setup-lock-price-pill {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 14px;
+    border-radius: 18px;
+    background-color: rgba(7, 26, 68, 0.90);
+}
+
+.setup-lock-price-pill--lg {
+    padding: 7px 22px;
+    border-radius: 24px;
+}
+
+.setup-lock-coin {
+    width: 22px;
+    height: 22px;
+    margin-right: 6px;
+    background-image: resource("PartyCart/CoinIcon");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.setup-lock-price-pill--lg .setup-lock-coin {
+    width: 30px;
+    height: 30px;
+    margin-right: 8px;
+}
+
+.setup-lock-price-text {
+    font-size: 24px;
+    color: rgb(255, 216, 54);
+}
+
+.setup-lock-price-pill--lg .setup-lock-price-text {
+    font-size: 34px;
+}
+
+/* Map Nameplate Overlay inside Map Hero */
+.setup-map-nameplate {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 28px 22px;
+    background-color: rgba(7, 30, 82, 0.72);
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.setup-map-meta {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.setup-map-name {
+    font-size: 56px;
+    color: rgb(255, 255, 255);
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.setup-map-kicker {
+    font-size: 19px;
+    color: rgb(255, 216, 54);
+    margin-top: 2px;
+}
+
+.setup-route-host {
+    width: 92px;
+    height: 92px;
+    margin-left: 14px;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 8px;
+}
+
+.setup-route-drawing {
+    flex-grow: 1;
+}
+
+/* Bottom Catalog Cards */
+.setup-catalog {
+    flex-shrink: 0;
+    height: 214px;
+    margin-top: 18px;
+}
+
+.setup-catalog-header {
+    flex-direction: row;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 8px;
+    min-height: 26px;
+}
+
+.race-setup.single-page .setup-catalog-header {
+    display: none;
+}
+
+.setup-see-all {
+    font-size: 18px;
+    padding: 4px 14px;
+    margin: 0;
+    min-height: 28px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(7, 36, 94, 0.65);
+    border-width: 0;
+    border-radius: 14px;
+}
+
+.setup-see-all:hover {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+}
+
+.setup-choices-row {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+    align-items: stretch;
+}
+
+.setup-page-button {
+    width: 44px;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    border-width: 0;
+    border-radius: 14px;
+    background-color: rgba(7, 36, 94, 0.65);
+    color: rgb(255, 255, 255);
+    flex-shrink: 0;
+}
+
+.setup-page-button:hover {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+}
+
+.setup-page-button:disabled {
+    opacity: 0.28;
+}
+
+.setup-choices {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: row;
+    margin: 0 10px;
+    min-width: 0;
+}
+
+.race-setup.single-page .setup-choices {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.setup-choice {
+    margin: 0 16px 0 0;
+    padding: 12px 10px 10px;
+    background-color: rgba(7, 36, 94, 0.54);
+    color: rgba(255, 255, 255, 0.85);
+    border-width: 0;
+    border-bottom-width: 7px;
+    border-bottom-color: rgba(5, 22, 62, 0.55);
+    border-radius: 20px;
+    overflow: hidden;
+    flex-shrink: 1;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.setup-choice:hover, .setup-choice:focus {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: rgb(255, 255, 255);
+}
+
+.setup-choice.is-selected {
+    background-color: rgb(245, 250, 255);
+    color: rgb(11, 57, 130);
+    border-bottom-color: rgb(10, 66, 156);
+}
+
+.setup-choice.is-selected.is-locked-card {
+    background-color: rgba(7, 36, 94, 0.78);
+    color: rgb(255, 216, 54);
+    border-width: 4px;
+    border-bottom-width: 8px;
+    border-color: rgb(255, 216, 54);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-choice-image {
+    height: 130px;
+    min-height: 0;
+    flex-shrink: 1;
+    width: 100%;
+}
+
+.setup-choice-label {
+    padding: 4px 6px 0;
+    margin: 0;
+    font-size: 21px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    -unity-text-align: middle-center;
+}
+
+.setup-choice-lock-wrap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 12px;
+    bottom: 34px;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==================== RIGHT DIAGONAL BRIGHT CTR PANEL ==================== */
+.setup-rail {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    padding: 124px 48px 36px 94px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.setup-rail-body {
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.setup-character-heading {
+    margin-bottom: 14px;
+}
+
+.setup-character-name {
+    font-size: 54px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 2px;
+    -unity-text-outline-width: 2.5px;
+    -unity-text-outline-color: rgb(90, 28, 0);
+}
+
+.setup-character-role {
+    font-size: 19px;
+    color: rgb(214, 238, 255);
+    margin-top: 2px;
+}
+
+/* Flat Garage Tab Strip (Directly on blue panel — zero box) */
+.setup-shop-tabs {
+    flex-direction: row;
+    align-items: flex-end;
+    border-bottom-width: 2px;
+    border-bottom-color: rgba(255, 255, 255, 0.22);
+    margin-bottom: 18px;
+}
+
+.setup-shop-tab {
+    margin: 0 22px -2px 0;
+    padding: 0 2px 8px;
+    font-size: 22px;
+    letter-spacing: 1.2px;
+    background-color: transparent;
+    color: rgba(196, 226, 255, 0.78);
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-bottom-color: transparent;
+    border-radius: 0;
+}
+
+.setup-shop-tab:hover,
+.setup-shop-tab:focus,
+.setup-shop-tab:active {
+    background-color: transparent;
+    color: rgb(255, 255, 255);
+}
+
+.setup-shop-tab.is-active {
+    color: rgb(255, 224, 59);
+    border-bottom-color: rgb(255, 224, 59);
+}
+
+.setup-section-label {
+    font-size: 30px;
+    letter-spacing: 1.5px;
+    color: rgb(189, 227, 255);
+    margin-bottom: 12px;
+}
+
+/* AI Difficulty Stack */
+.setup-difficulty-card {
+    justify-content: center;
+}
+
+.setup-diff-stack {
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.setup-diff-btn {
+    height: 80px;
+    min-height: 80px;
+    margin-bottom: 16px;
+    padding: 0 30px;
+    font-size: 38px;
+    letter-spacing: 1.5px;
+    background-color: rgba(6, 52, 132, 0.68);
+    color: rgb(214, 238, 255);
+    border-width: 0;
+    border-bottom-width: 6px;
+    border-bottom-color: rgba(5, 32, 86, 0.55);
+    border-radius: 12px;
+    -unity-text-align: middle-left;
+}
+
+.setup-diff-btn:hover {
+    background-color: rgb(235, 247, 255);
+    color: rgb(11, 57, 130);
+    translate: -14px 0;
+}
+
+.setup-diff-btn.is-active {
+    height: 92px;
+    min-height: 92px;
+    font-size: 44px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(11, 57, 130);
+    border-bottom-width: 8px;
+    border-bottom-color: rgb(10, 66, 156);
+    translate: -24px 0;
+}
+
+.setup-diff-caption {
+    font-size: 19px;
+    color: rgb(224, 242, 254);
+    margin-top: 4px;
+}
+
+/* Stats Rows (No inner card outline!) */
+.setup-stats-card {
+    margin-bottom: 10px;
+}
+
+.setup-stat-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 13px;
+}
+
+.setup-stat-row-last {
+    margin-bottom: 0;
+}
+
+.setup-stat-main {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-right: 18px;
+}
+
+.setup-stat-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+}
+
+.setup-stat-label {
+    font-size: 25px;
+    letter-spacing: 1.2px;
+    color: rgb(255, 255, 255);
+}
+
+.setup-stat-pct {
+    font-size: 23px;
+    color: rgb(255, 229, 92);
+}
+
+.setup-stat-boxes {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.setup-stat-box {
+    width: 18.2%;
+    height: 20px;
+    border-radius: 6px;
+    background-color: rgba(6, 36, 94, 0.56);
+}
+
+.setup-stat-box.is-filled-speed {
+    background-color: rgb(255, 200, 32);
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-stat-box.is-filled-handling {
+    background-color: rgb(56, 198, 255);
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(10, 108, 168);
+}
+
+.setup-stat-box.is-filled-accuracy {
+    background-color: rgb(255, 115, 42);
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(168, 46, 6);
+}
+
+.setup-stat-box.is-upgraded {
+    background-color: rgb(74, 222, 128);
+    border-bottom-color: rgb(19, 120, 53);
+}
+
+/* Compact Upgrade Button: ONLY "+ price" */
+.setup-upgrade-btn {
+    width: 118px;
+    min-width: 118px;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 12px;
+    margin: 0;
+    font-size: 22px;
+    background-color: rgb(56, 209, 104);
+    color: rgb(6, 43, 20);
+    border-width: 0;
+    border-bottom-width: 5px;
+    border-bottom-color: rgb(18, 112, 49);
+    border-radius: 14px;
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.setup-upgrade-btn:hover, .setup-upgrade-btn:focus {
+    background-color: rgb(255, 224, 59);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-upgrade-btn:disabled {
+    background-color: rgba(6, 36, 94, 0.48);
+    color: rgba(214, 238, 255, 0.55);
+    border-bottom-width: 0;
+}
+
+.setup-upgrade-btn.is-maxed:disabled {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+}
+
+/* Compact Inline Controls Strip */
+.setup-controls-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.setup-ctrl-inline {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 22px;
+    margin-bottom: 4px;
+}
+
+.setup-key-pill {
+    padding: 5px 11px;
+    border-radius: 7px;
+    background-color: rgb(255, 255, 255);
+    color: rgb(11, 57, 130);
+    font-size: 16px;
+    margin: 0 8px 0 0;
+}
+
+.setup-key-word {
+    font-size: 17px;
+    color: rgb(224, 242, 254);
+    margin: 0;
+    padding: 0;
+}
+
+.setup-garage-card {
+    margin-top: 2px;
+    margin-bottom: 8px;
+}
+
+.setup-garage-progress {
+    font-size: 16px;
+    color: rgb(134, 239, 172);
+}
+
+/* Per-Car Cosmetics Selector (Flat on rail — zero nested card boxes) */
+.setup-cosmetics-card {
+    margin-top: 12px;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-cosmetics-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.setup-cosmetics-meta {
+    flex-direction: row;
+    align-items: baseline;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.setup-cosmetics-title {
+    font-size: 24px;
+    letter-spacing: 1.2px;
+    color: rgb(255, 255, 255);
+    margin-right: 12px;
+}
+
+.setup-cosmetic-active-name {
+    font-size: 17px;
+    color: rgb(255, 224, 59);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.setup-cosmetic-action {
+    width: 118px;
+    min-width: 118px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 12px;
+    margin: 0;
+    font-size: 18px;
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    background-color: rgb(56, 209, 104);
+    color: rgb(6, 43, 20);
+    border-bottom-color: rgb(18, 112, 49);
+    -unity-text-align: middle-center;
+    flex-shrink: 0;
+}
+
+.setup-cosmetic-action:hover, .setup-cosmetic-action:focus {
+    background-color: rgb(255, 224, 59);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-cosmetic-action.is-equipped-btn {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-cosmetic-action:disabled {
+    opacity: 0.92;
+}
+
+.setup-cosmetic-list {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.setup-cosmetic-btn {
+    width: 23.4%;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    color: rgb(214, 238, 255);
+    border-width: 0;
+    border-radius: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.setup-cosmetic-btn:hover,
+.setup-cosmetic-btn:focus,
+.setup-cosmetic-btn:active {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-cosmetic-btn:hover .setup-cosmetic-swatch,
+.setup-cosmetic-btn:focus .setup-cosmetic-swatch {
+    border-width: 3px;
+    border-color: rgb(255, 255, 255);
+    translate: 0 -2px;
+}
+
+.setup-cosmetic-btn.is-previewing .setup-cosmetic-swatch {
+    border-width: 3px;
+    border-color: rgb(255, 224, 59);
+    translate: 0 -2px;
+}
+
+.setup-cosmetic-btn.is-equipped .setup-cosmetic-swatch {
+    border-width: 3px;
+    border-color: rgb(255, 255, 255);
+    border-bottom-width: 4px;
+    border-bottom-color: rgb(255, 224, 59);
+}
+
+.setup-cosmetic-swatch {
+    width: 100%;
+    height: 26px;
+    border-radius: 8px;
+    flex-direction: row;
+    overflow: hidden;
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-bottom-color: rgba(4, 20, 56, 0.55);
+    margin-bottom: 5px;
+}
+
+.setup-cosmetic-swatch-seg {
+    flex-grow: 1;
+    height: 100%;
+}
+
+.setup-cosmetic-swatch-stripe {
+    width: 24%;
+    height: 100%;
+}
+
+.setup-cosmetic-swatch-accent {
+    width: 28%;
+    height: 100%;
+}
+
+.setup-cosmetic-name {
+    font-size: 13px;
+    color: rgb(235, 246, 255);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    -unity-text-align: middle-center;
+}
+
+.setup-cosmetic-btn.is-equipped .setup-cosmetic-name,
+.setup-cosmetic-btn.is-previewing .setup-cosmetic-name {
+    color: rgb(255, 224, 59);
+}
+
+.setup-cosmetic-tag {
+    font-size: 12px;
+    color: rgba(214, 238, 255, 0.85);
+    -unity-text-align: middle-center;
+}
+
+.setup-cosmetic-btn.is-equipped .setup-cosmetic-tag {
+    color: rgb(134, 239, 172);
+}
+
+/* Hero Preview Active Cosmetic Label (Flat on stage — zero box) */
+.setup-hero-skin-pill {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-hero-skin-swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 99px;
+    border-width: 2px;
+    border-color: rgb(255, 255, 255);
+    margin-right: 8px;
+}
+
+.setup-hero-skin-label {
+    font-size: 20px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 1px;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(9, 53, 130);
+}
+
+/* PARTS (Toppers + Underglow) & TRAIL Tabs — Strictly Flat, Zero Nested Boxes */
+.setup-parts-card,
+.setup-trail-card {
+    margin-top: 4px;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-parts-section {
+    margin-bottom: 12px;
+}
+
+.setup-parts-heading {
+    font-size: 21px;
+    letter-spacing: 1.2px;
+    color: rgb(255, 255, 255);
+    margin-bottom: 10px;
+}
+
+.setup-parts-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.setup-part-btn {
+    width: 18.6%;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+    flex-direction: column;
+    align-items: center;
+}
+
+.setup-part-btn:hover,
+.setup-part-btn:focus,
+.setup-part-btn:active {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-part-pill {
+    width: 100%;
+    height: 78px;
+    padding: 6px 4px;
+    border-radius: 12px;
+    background-color: rgba(6, 36, 94, 0.72);
+    border-width: 2.5px;
+    border-color: rgba(255, 255, 255, 0.10);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.setup-part-pill--glow {
+    height: 68px;
+}
+
+.setup-part-btn:hover .setup-part-pill,
+.setup-part-btn:focus .setup-part-pill {
+    border-width: 2.5px;
+    border-color: rgb(255, 255, 255);
+    translate: 0 -2px;
+}
+
+.setup-part-btn.is-previewing .setup-part-pill {
+    border-width: 3px;
+    border-color: rgb(56, 224, 255);
+    background-color: rgba(14, 72, 164, 0.88);
+    translate: 0 -2px;
+}
+
+.setup-part-btn.is-equipped .setup-part-pill {
+    border-width: 3.5px;
+    border-color: rgb(255, 224, 59);
+    background-color: rgba(10, 50, 128, 0.88);
+}
+
+.setup-part-btn.is-previewing .setup-part-sub {
+    color: rgb(110, 236, 255);
+}
+
+.setup-parts-footer {
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.setup-parts-action {
+    min-width: 210px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 22px;
+    margin: 0;
+    font-size: 19px;
+    letter-spacing: 0.8px;
+    border-width: 0;
+    border-bottom-width: 4px;
+    border-radius: 12px;
+    background-color: rgb(56, 209, 104);
+    color: rgb(6, 43, 20);
+    border-bottom-color: rgb(18, 112, 49);
+    -unity-text-align: middle-center;
+}
+
+.setup-parts-action:hover, .setup-parts-action:focus {
+    background-color: rgb(255, 224, 59);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-parts-action.is-equipped-btn {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-parts-action:disabled {
+    opacity: 0.9;
+}
+
+.setup-trail-row.is-previewing .setup-trail-bar {
+    border-color: rgb(56, 224, 255);
+}
+
+.setup-trail-row.is-previewing .setup-trail-name {
+    color: rgb(110, 236, 255);
+}
+
+.setup-trail-row.is-previewing .setup-trail-badge {
+    background-color: rgb(56, 224, 255);
+    color: rgb(6, 36, 68);
+    border-bottom-color: rgb(12, 118, 168);
+}
+
+.setup-part-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+}
+
+.setup-part-bar-icon {
+    width: 100%;
+    height: 30px;
+    flex-shrink: 0;
+}
+
+.setup-part-price-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.setup-part-coin {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    background-image: resource("PartyCart/CoinIcon");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.setup-part-price-text {
+    font-size: 13px;
+    color: rgb(255, 224, 59);
+    -unity-text-align: middle-center;
+}
+
+.setup-part-sub {
+    font-size: 13px;
+    color: rgb(235, 246, 255);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.setup-part-btn.is-equipped .setup-part-sub {
+    color: rgb(255, 224, 59);
+}
+
+.setup-trail-list {
+    flex-direction: column;
+}
+
+.setup-trail-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 10px 0;
+    padding: 0;
+    background-color: transparent;
+    border-width: 0;
+    border-radius: 0;
+}
+
+.setup-trail-row:hover,
+.setup-trail-row:focus,
+.setup-trail-row:active {
+    background-color: transparent;
+    border-width: 0;
+}
+
+.setup-trail-bar {
+    width: 82px;
+    height: 22px;
+    border-radius: 99px;
+    flex-direction: row;
+    overflow: hidden;
+    margin-right: 14px;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.28);
+}
+
+.setup-trail-row:hover .setup-trail-bar,
+.setup-trail-row.is-equipped .setup-trail-bar {
+    border-color: rgb(255, 224, 59);
+}
+
+.setup-trail-seg {
+    flex-grow: 1;
+    height: 100%;
+}
+
+.setup-trail-info {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 10px;
+    align-items: flex-start;
+}
+
+.setup-trail-name {
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+}
+
+.setup-trail-row.is-equipped .setup-trail-name {
+    color: rgb(255, 224, 59);
+}
+
+.setup-trail-desc {
+    font-size: 12px;
+    color: rgba(214, 238, 255, 0.78);
+}
+
+.setup-trail-badge {
+    min-width: 74px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    -unity-text-align: middle-center;
+    background-color: rgb(56, 209, 104);
+    color: rgb(6, 43, 20);
+    border-bottom-width: 3px;
+    border-bottom-color: rgb(18, 112, 49);
+    flex-shrink: 0;
+}
+
+.setup-trail-row.is-owned .setup-trail-badge {
+    background-color: rgba(255, 255, 255, 0.18);
+    color: rgb(255, 255, 255);
+    border-bottom-width: 0;
+}
+
+.setup-trail-row.is-equipped .setup-trail-badge {
+    background-color: rgb(255, 204, 0);
+    color: rgb(63, 27, 0);
+    border-bottom-color: rgb(184, 98, 0);
+}
+
+.setup-status {
+    font-size: 17px;
+    white-space: normal;
+    color: rgb(255, 240, 148);
+    min-height: 22px;
+    margin-top: 8px;
+}
+
+/* Action Footer inside Right Panel */
+.setup-rail-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.setup-back {
+    height: 70px;
+    min-height: 70px;
+    padding: 0 24px;
+    margin-right: 14px;
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.setup-continue {
+    flex-grow: 1;
+    height: 70px;
+    min-height: 70px;
+    font-size: 34px;
+    padding: 0 20px;
+}
+
+/* ==================== SEE ALL MODAL OVERLAY ==================== */
+.setup-overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    background-color: rgba(8, 36, 94, 0.96);
+    padding: 44px;
+}
+
+.setup-overlay-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+}
+
+.setup-overlay-title {
+    font-size: 62px;
+    color: rgb(255, 224, 59);
+}
+
+.setup-close-overlay {
+    min-height: 58px;
+    font-size: 26px;
+}
+
+.setup-all-scroll {
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.setup-all-choices {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.setup-all-choices .setup-choice {
+    margin-bottom: 20px;
+}
+
+.setup-all-choices .setup-choice-image {
+    height: 155px;
+}
+
+/* ==================== COMPACT RESPONSIVE (<1550x900) ==================== */
+.race-setup.compact .setup-title {
+    font-size: 50px;
+}
+
+.race-setup.compact .setup-left-column {
+    top: 98px;
+    bottom: 24px;
+}
+
+.race-setup.compact .setup-catalog {
+    height: 176px;
+}
+
+.race-setup.compact .setup-choice-image {
+    height: 100px;
+}
+
+.race-setup.compact .setup-choice-label {
+    font-size: 20px;
+}
+
+.race-setup.compact .setup-rail {
+    padding: 98px 34px 24px 76px;
+}
+
+.race-setup.compact .setup-character-name {
+    font-size: 42px;
+}
+
+.race-setup.compact .setup-diff-btn {
+    height: 64px;
+    min-height: 64px;
+    font-size: 30px;
+}
+
+.race-setup.compact .setup-diff-btn.is-active {
+    height: 74px;
+    min-height: 74px;
+    font-size: 34px;
+}
+
+.race-setup.compact .setup-continue, .race-setup.compact .setup-back {
+    height: 58px;
+    min-height: 58px;
+    font-size: 26px;
+}
+
+.race-setup.compact .setup-stat-row {
+    margin-bottom: 9px;
+}
+
+.race-setup.compact .setup-upgrade-btn {
+    height: 38px;
+    min-height: 38px;
+    font-size: 18px;
+}
+
+.race-setup.compact .setup-cosmetics-card {
+    margin-top: 8px;
+}
+
+.race-setup.compact .setup-cosmetic-action {
+    height: 34px;
+    min-height: 34px;
+    font-size: 16px;
+}
+
+.race-setup.compact .setup-cosmetic-swatch {
+    height: 22px;
+}
+
+.race-setup.compact .setup-shop-tabs {
+    margin-bottom: 12px;
+}
+
+.race-setup.compact .setup-shop-tab {
+    font-size: 18px;
+    margin-right: 16px;
+}
+
+.race-setup.compact .setup-parts-section {
+    margin-bottom: 12px;
+}
+
+.race-setup.compact .setup-part-pill {
+    height: 64px;
+}
+
+.race-setup.compact .setup-part-pill--glow {
+    height: 56px;
+}
+
+.race-setup.compact .setup-part-icon {
+    width: 34px;
+    height: 34px;
+}
+
+.race-setup.compact .setup-trail-row {
+    margin-bottom: 7px;
+}

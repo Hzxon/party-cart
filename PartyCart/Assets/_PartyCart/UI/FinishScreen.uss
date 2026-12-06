@@ -1,38 +1,292 @@
-.finish-screen { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: none; }
-.brand { position: absolute; left: 2.8%; top: 4.2%; font-size: 49px; }
-.winner-info { position: absolute; left: 2.8%; top: 15%; max-width: 55%; align-items: flex-start; }
-.finish-title { margin: 0; padding: 0; font-size: 133px; color: rgb(246,243,231); -unity-text-outline-width: 4px; -unity-text-outline-color: rgb(21,63,71); }
-.winner-name { margin: 12px 0 0 0; padding: 11px 25px; background-color: rgb(233,240,89); color: rgb(21,63,71); font-size: 43px; white-space: normal; }
-.player-place { margin: 14px 0 0 0; padding: 8px 12px; font-size: 19px; color: rgb(21,63,71); background-color: rgb(246,243,231); }
-.race-stats { position: absolute; right: 3%; bottom: 42%; flex-direction: row; padding: 22px 30px; background-color: rgb(246,243,231); border-radius: 5px; }
-.stat { min-width: 175px; }.stat-best { margin-left: 30px; padding-left: 30px; border-left-width: 2px; border-left-color: rgb(21,63,71); }
-.stat-label { font-size: 17px; letter-spacing: 1px; margin: 0; padding: 0; }
-.stat-value { font-size: 37px; margin: 7px 0 0 0; padding: 0; }
-.results-paper { position: absolute; left: 0; right: 0; bottom: 0; height: 37.4%; background-color: rgb(246,243,231); border-top-width: 15px; border-top-color: rgb(233,240,89); padding: 31px 50px; flex-direction: row; }
-.paper-header { width: 15%; flex-shrink: 0; border-right-width: 2px; border-right-color: rgb(21,63,71); padding-right: 28px; padding-top: 6px; }
-.paper-kicker { font-size: 18px; letter-spacing: 1px; margin: 0; padding: 0; }
-.paper-title { font-size: 58px; white-space: normal; margin: 20px 0 0 0; padding: 0; }
-.lap-count { font-size: 19px; margin: 22px 0 0 0; padding: 0; }
-.ranking-panel { flex-grow: 1; flex-shrink: 1; margin: 0 45px; min-width: 0; }
-.column-head { flex-direction: row; justify-content: space-between; padding: 0 12px 11px 12px; }
-.column-head Label { font-size: 18px; letter-spacing: 1px; margin: 0; padding: 0; }
-.name-heading { flex-grow: 1; }.time-heading { width: 145px; -unity-text-align: middle-right; }
-.ranking-list { flex-grow: 1; flex-shrink: 1; min-height: 60px; }
-.ranking-list .unity-scroll-view__content-container { padding: 1px 0; }
-.racer-row { flex-direction: row; align-items: center; height: 57px; flex-shrink: 0; border-bottom-width: 1px; border-bottom-color: rgba(21,63,71,0.25); padding: 0 12px; margin: 1px 0; }
-.racer-row Label { margin: 0; padding: 0; }
-.racer-row--winner { background-color: rgb(203,225,211); }
-.racer-row--player { background-color: rgb(233,240,89); border-width: 2px; border-color: rgb(21,63,71); }
-.racer-position { width: 42px; font-size: 34px; flex-shrink: 0; -unity-font-definition: url("project://database/Assets/TextMesh Pro/Examples & Extras/Fonts/Bangers.ttf?fileID=12800000&guid=5dd49b3eacc540408c98eee0de38e0f1&type=3#Bangers"); }
-.racer-paint { width: 15px; height: 23px; margin: 0 13px 0 8px; border-width: 1px; border-color: rgb(21,63,71); border-radius: 2px; flex-shrink: 0; }
-.racer-name { flex-grow: 1; flex-shrink: 1; font-size: 22px; overflow: hidden; text-overflow: ellipsis; }
-.racer-time { width: 145px; font-size: 22px; -unity-text-align: middle-right; flex-shrink: 0; }
-.result-footer { width: 18%; flex-shrink: 0; justify-content: flex-end; }
-.race-status { font-size: 18px; white-space: normal; min-height: 40px; margin: 0 0 20px 0; padding: 0; }
-.replay-button { height: 83px; margin-bottom: 17px; -unity-text-align: middle-left; padding-left: 20px; font-size: 21px; }
-.menu-button { height: 80px; font-size: 22px; }
-.finish-screen.compact .paper-kicker, .finish-screen.compact .column-head Label, .finish-screen.compact .race-status { font-size: 16px; }
-.finish-screen.compact .paper-title { font-size: 49px; }
-.finish-screen.compact .ranking-panel { margin-left: 27px; margin-right: 27px; }
-.finish-screen.compact .racer-name, .finish-screen.compact .racer-time { font-size: 20px; }
-.finish-screen.compact .replay-button { font-size: 19px; padding-left: 12px; }
+.finish-screen {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    display: none;
+    overflow: hidden;
+}
+
+/* ==================== LEFT WINNER OVERLAY (Keeps 3D Finish Camera Open) ==================== */
+.winner-info {
+    position: absolute;
+    left: 48px;
+    top: 38px;
+    max-width: 44%;
+    align-items: flex-start;
+}
+
+.finish-title {
+    margin: 0;
+    padding: 0;
+    font-size: 132px;
+    color: rgb(255, 255, 255);
+    -unity-text-outline-width: 5px;
+    -unity-text-outline-color: rgb(9, 53, 130);
+}
+
+.winner-name {
+    margin: 8px 0 0 0;
+    padding: 10px 28px;
+    border-radius: 16px;
+    background-color: rgb(255, 196, 0);
+    border-bottom-width: 6px;
+    border-bottom-color: rgb(184, 98, 0);
+    color: rgb(63, 27, 0);
+    font-size: 42px;
+    white-space: normal;
+}
+
+.player-place {
+    margin: 14px 0 0 0;
+    padding: 7px 18px;
+    border-radius: 14px;
+    font-size: 20px;
+    color: rgb(255, 255, 255);
+    background-color: rgba(8, 36, 94, 0.85);
+}
+
+/* Floating Time Summary Bottom-Left */
+.race-stats {
+    position: absolute;
+    left: 48px;
+    bottom: 40px;
+    flex-direction: row;
+    padding: 20px 30px;
+    background-color: rgba(8, 36, 94, 0.86);
+    border-radius: 20px;
+}
+
+.stat {
+    min-width: 155px;
+}
+
+.stat-best {
+    margin-left: 26px;
+    padding-left: 26px;
+    border-left-width: 2px;
+    border-left-color: rgba(255, 255, 255, 0.22);
+}
+
+.stat-label {
+    font-size: 16px;
+    color: rgb(189, 227, 255);
+    margin: 0;
+    padding: 0;
+}
+
+.stat-value {
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+    margin: 4px 0 0 0;
+    padding: 0;
+}
+
+.stat-value-cyan {
+    color: rgb(123, 224, 255);
+}
+
+.stat-value-coins {
+    color: rgb(255, 224, 59);
+}
+
+/* ==================== RIGHT DIAGONAL BRIGHT CTR RESULTS PANEL ==================== */
+.results-paper {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    padding: 44px 52px 40px 104px;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.paper-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.paper-title {
+    font-size: 56px;
+    color: rgb(255, 224, 59);
+    letter-spacing: 2px;
+    -unity-text-outline-width: 2.5px;
+    -unity-text-outline-color: rgb(90, 28, 0);
+    margin: 0;
+    padding: 0;
+}
+
+.lap-count {
+    padding: 6px 16px;
+    border-radius: 16px;
+    background-color: rgba(6, 34, 92, 0.72);
+    color: rgb(214, 238, 255);
+    font-size: 18px;
+}
+
+.ranking-panel {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.ranking-list {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.ranking-list .unity-scroll-view__content-container {
+    padding: 4px 0;
+}
+
+.racer-row {
+    flex-direction: row;
+    align-items: center;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background-color: rgba(6, 52, 132, 0.68);
+    border-bottom-width: 5px;
+    border-bottom-color: rgba(5, 32, 86, 0.55);
+    padding: 0 22px;
+    margin-bottom: 12px;
+    color: rgb(214, 238, 255);
+}
+
+.racer-row Label {
+    margin: 0;
+    padding: 0;
+}
+
+.racer-row--winner {
+    background-color: rgba(16, 106, 224, 0.85);
+    color: rgb(255, 255, 255);
+}
+
+.racer-row--player {
+    height: 76px;
+    background-color: rgb(255, 255, 255);
+    border-bottom-width: 7px;
+    border-bottom-color: rgb(10, 66, 156);
+    color: rgb(11, 57, 130);
+    translate: -14px 0;
+}
+
+.racer-position {
+    width: 48px;
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.racer-paint {
+    width: 16px;
+    height: 28px;
+    margin: 0 16px 0 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.racer-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    font-size: 30px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.racer-time {
+    width: 150px;
+    font-size: 30px;
+    -unity-text-align: middle-right;
+    flex-shrink: 0;
+}
+
+.reward-summary-card {
+    background-color: rgba(6, 34, 92, 0.74);
+    border-radius: 18px;
+    padding: 18px 22px;
+    margin: 12px 0 16px;
+}
+
+.coin-breakdown {
+    font-size: 18px;
+    color: rgb(255, 224, 59);
+    white-space: normal;
+}
+
+.race-status {
+    font-size: 16px;
+    color: rgb(189, 227, 255);
+    margin-top: 6px;
+    white-space: normal;
+}
+
+.result-footer {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.replay-button {
+    flex-grow: 1.2;
+    height: 70px;
+    min-height: 70px;
+    font-size: 28px;
+    padding: 0 14px;
+    margin-right: 12px;
+}
+
+.shop-button {
+    flex-grow: 1;
+    height: 70px;
+    min-height: 70px;
+    font-size: 26px;
+    padding: 0 14px;
+    margin-right: 12px;
+}
+
+.menu-button {
+    flex-grow: 1;
+    height: 70px;
+    min-height: 70px;
+    font-size: 26px;
+    padding: 0 14px;
+}
+
+/* ==================== COMPACT RESPONSIVE ==================== */
+.finish-screen.compact .finish-title {
+    font-size: 102px;
+}
+
+.finish-screen.compact .winner-name {
+    font-size: 34px;
+}
+
+.finish-screen.compact .results-paper {
+    padding: 30px 36px 28px 84px;
+}
+
+.finish-screen.compact .paper-title {
+    font-size: 46px;
+}
+
+.finish-screen.compact .racer-row {
+    height: 58px;
+}
+
+.finish-screen.compact .racer-row--player {
+    height: 64px;
+}
+
+.finish-screen.compact .racer-name, .finish-screen.compact .racer-time {
+    font-size: 24px;
+}
+
+.finish-screen.compact .replay-button, .finish-screen.compact .shop-button, .finish-screen.compact .menu-button {
+    height: 58px;
+    min-height: 58px;
+    font-size: 22px;
+}

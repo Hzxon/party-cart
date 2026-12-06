@@ -2,39 +2,178 @@
     <Style src="../../_PartyCart/UI/PitPassTheme.uss" />
     <Style src="../../_PartyCart/UI/RaceSelection.uss" />
     <ui:VisualElement name="race-selection" class="race-setup pit-pass">
-        <ui:VisualElement class="setup-rail">
-            <ui:Label text="PARTY CART" class="setup-wordmark pit-wordmark pit-title" />
-            <ui:Label text="PERSIAPAN BALAP" class="setup-subtitle" />
-            <ui:Label name="setup-title" text="PILIH MAP." class="setup-title pit-title" />
-            <ui:VisualElement class="setup-ticket">
-                <ui:VisualElement class="setup-ticket-header"><ui:Label name="setup-ticket-label" text="● TIKET LINTASAN" /><ui:Label name="setup-counter" text="01 / 01" /></ui:VisualElement>
-                <ui:Label name="setup-selected-label" text="MAP TERPILIH" class="setup-selected-label" />
-                <ui:VisualElement class="setup-selection-summary">
-                    <ui:Image name="setup-portrait" class="setup-portrait" />
-                    <ui:VisualElement class="setup-selected-info"><ui:Label name="setup-selected-name" text="HUTAN SAKURA" class="setup-selected-name pit-title" /><ui:Label text="✓  TERPILIH" class="setup-selected-check" /></ui:VisualElement>
+        <ui:VisualElement name="setup-backdrop" class="setup-backdrop" picking-mode="Ignore" />
+
+        <!-- TOP LEFT PAGE TITLE (No step progress bar) -->
+        <ui:Label name="setup-title" text="SELECT TRACK" class="setup-title pit-title" picking-mode="Ignore" />
+
+        <!-- LEFT OPEN STAGE: Showcase Hero + Bottom Cards + Back Button -->
+        <ui:VisualElement class="setup-left-column">
+            <ui:VisualElement name="setup-hero" class="setup-hero">
+                <ui:VisualElement name="setup-turntable-disc" class="setup-turntable-disc" picking-mode="Ignore" />
+                <ui:Image name="setup-preview" class="setup-preview" picking-mode="Ignore" />
+
+                <!-- Centered Lock + Price Overlay when selected kart is locked -->
+                <ui:VisualElement name="setup-hero-lock" class="setup-hero-lock" picking-mode="Ignore">
+                    <ui:VisualElement class="setup-lock-icon setup-lock-icon--lg" picking-mode="Ignore" />
+                    <ui:VisualElement class="setup-lock-price-pill setup-lock-price-pill--lg" picking-mode="Ignore">
+                        <ui:VisualElement class="setup-lock-coin" picking-mode="Ignore" />
+                        <ui:Label name="setup-hero-lock-price" text="800" class="setup-lock-price-text pit-title" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="setup-map-confirmation" class="setup-map-confirmation"><ui:Label text="MAP" /><ui:Label name="setup-confirmed-map" text="HUTAN SAKURA ✓" class="setup-confirmed-map" /></ui:VisualElement>
-                <ui:Label name="setup-status" class="setup-status" />
-                <ui:Button name="setup-continue" text="LANJUT  ↗" class="pit-button pit-primary pit-title setup-continue" />
+
+                <!-- Active Livery Pill (Character & Shop Stage) -->
+                <ui:VisualElement name="setup-hero-skin-pill" class="setup-hero-skin-pill" picking-mode="Ignore">
+                    <ui:VisualElement name="setup-hero-skin-swatch" class="setup-hero-skin-swatch" picking-mode="Ignore" />
+                    <ui:Label name="setup-hero-skin-label" text="CLASSIC MINT" class="setup-hero-skin-label pit-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <!-- Track Nameplate + Minimap (Visible in Map Stage) -->
+                <ui:VisualElement name="setup-map-nameplate" class="setup-map-nameplate" picking-mode="Ignore">
+                    <ui:VisualElement class="setup-map-meta" picking-mode="Ignore">
+                        <ui:Label name="setup-map-name" text="SAKURA FOREST" class="setup-map-name pit-title" picking-mode="Ignore" />
+                        <ui:Label text="1 LAP  •  FESTIVAL CIRCUIT" class="setup-map-kicker arcade-sub" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="setup-route-host" class="setup-route-host" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button name="setup-back" text="←  KEMBALI KE MENU" class="setup-back" />
-        </ui:VisualElement>
-        <ui:VisualElement class="setup-content">
-            <ui:VisualElement class="setup-hero">
-                <ui:Image name="setup-preview" class="setup-preview" />
-                <ui:Label name="setup-preview-tag" text="PREVIEW LINTASAN" class="setup-preview-tag" />
-                <ui:VisualElement name="setup-character-heading" class="setup-character-heading"><ui:Label name="setup-character-id" text="PESERTA 01 / PARTY CART" class="setup-eyebrow" /><ui:Label name="setup-character-name" text="POT HEAD" class="setup-character-name pit-title" /></ui:VisualElement>
-                <ui:VisualElement name="setup-map-nameplate" class="setup-map-nameplate"><ui:Label name="setup-map-name" text="HUTAN SAKURA" class="setup-map-name pit-title" /><ui:Label name="setup-map-id" text="MAP 01" /><ui:VisualElement name="setup-route-host" class="setup-route-host" /></ui:VisualElement>
-            </ui:VisualElement>
+
+            <!-- Bottom Catalog Row: Back Button (in Map stage) + Cards -->
             <ui:VisualElement class="setup-catalog">
-                <ui:VisualElement class="setup-catalog-header"><ui:VisualElement class="setup-catalog-caption"><ui:Label name="setup-list-title" text="DAFTAR MAP" /><ui:Label name="setup-page-range" text="01 / 01" /></ui:VisualElement><ui:Button name="setup-see-all" text="LIHAT SEMUA ↗" class="setup-see-all" /></ui:VisualElement>
-                <ui:VisualElement class="setup-choices-row"><ui:Button name="setup-previous-page" text="‹" class="setup-page-button" /><ui:VisualElement name="setup-choices" class="setup-choices" /><ui:Button name="setup-next-page" text="›" class="setup-page-button" /></ui:VisualElement>
-                <ui:VisualElement class="setup-race-stripe" picking-mode="Ignore" />
+                <ui:VisualElement name="setup-catalog-header" class="setup-catalog-header">
+                    <ui:Button name="setup-see-all" text="SEE ALL ↗" class="setup-see-all pit-title" />
+                </ui:VisualElement>
+                <ui:VisualElement class="setup-choices-row">
+                    <ui:Button name="setup-previous-page" text="‹" class="setup-page-button pit-title" />
+                    <ui:VisualElement name="setup-choices" class="setup-choices" />
+                    <ui:Button name="setup-next-page" text="›" class="setup-page-button pit-title" />
+                </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement name="setup-all-overlay" class="setup-overlay">
-                <ui:VisualElement class="setup-overlay-header"><ui:Label name="setup-overlay-title" text="SEMUA MAP" class="pit-title" /><ui:Button name="setup-close-overlay" text="TUTUP ×" class="setup-close-overlay" /></ui:VisualElement>
-                <ui:ScrollView name="setup-all-scroll" class="setup-all-scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto"><ui:VisualElement name="setup-all-choices" class="setup-all-choices" /></ui:ScrollView>
+        </ui:VisualElement>
+
+        <!-- RIGHT DIAGONAL BRIGHT CTR PANEL -->
+        <ui:VisualElement name="setup-rail" class="setup-rail">
+            <ui:VisualElement class="setup-rail-body">
+                <!-- Selected Racer Header (Character & Shop) -->
+                <ui:VisualElement name="setup-character-heading" class="setup-character-heading" picking-mode="Ignore">
+                    <ui:Label name="setup-character-name" text="POT HEAD" class="setup-character-name pit-title" picking-mode="Ignore" />
+                    <ui:Label name="setup-character-role" text="Balanced Racer • Owned" class="setup-character-role arcade-sub" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <!-- Flat Garage Tab Strip (Directly on blue rail — zero box) -->
+                <ui:VisualElement name="setup-shop-tabs" class="setup-shop-tabs">
+                    <ui:Button name="setup-tab-stats" text="STATS" class="setup-shop-tab pit-title is-active" />
+                    <ui:Button name="setup-tab-paint" text="PAINT" class="setup-shop-tab pit-title" />
+                    <ui:Button name="setup-tab-parts" text="PARTS" class="setup-shop-tab pit-title" />
+                    <ui:Button name="setup-tab-trail" text="TRAIL" class="setup-shop-tab pit-title" />
+                </ui:VisualElement>
+
+                <!-- AI Difficulty Stack (Map Stage) -->
+                <ui:VisualElement name="setup-difficulty-card" class="setup-difficulty-card">
+                    <ui:Label text="DIFFICULTY" class="setup-section-label pit-title" />
+                    <ui:VisualElement class="setup-diff-stack">
+                        <ui:Button name="setup-diff-rookie" text="ROOKIE   •   1.0x" class="setup-diff-btn pit-title" />
+                        <ui:Button name="setup-diff-pro" text="PRO   •   1.35x" class="setup-diff-btn pit-title is-active" />
+                        <ui:Button name="setup-diff-master" text="MASTER   •   1.75x" class="setup-diff-btn pit-title" />
+                    </ui:VisualElement>
+                    <ui:Label name="setup-diff-caption" text="Balanced Arcade AI • 1.35x Coin Reward" class="setup-diff-caption arcade-sub" />
+                </ui:VisualElement>
+
+                <!-- Kart Stats & Compact Upgrade Pills (Character & Shop Stage) -->
+                <ui:VisualElement name="setup-stats-card" class="setup-stats-card">
+                    <ui:VisualElement class="setup-stat-row">
+                        <ui:VisualElement class="setup-stat-main">
+                            <ui:VisualElement class="setup-stat-header"><ui:Label text="SPEED" class="setup-stat-label pit-title" /><ui:Label name="setup-stat-speed-text" text="60%" class="setup-stat-pct pit-title" /></ui:VisualElement>
+                            <ui:VisualElement name="setup-stat-speed-boxes" class="setup-stat-boxes" />
+                        </ui:VisualElement>
+                        <ui:Button name="setup-upgrade-speed" text="+ 220" class="setup-upgrade-btn pit-title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="setup-stat-row">
+                        <ui:VisualElement class="setup-stat-main">
+                            <ui:VisualElement class="setup-stat-header"><ui:Label text="HANDLING" class="setup-stat-label pit-title" /><ui:Label name="setup-stat-handling-text" text="60%" class="setup-stat-pct pit-title" /></ui:VisualElement>
+                            <ui:VisualElement name="setup-stat-handling-boxes" class="setup-stat-boxes" />
+                        </ui:VisualElement>
+                        <ui:Button name="setup-upgrade-handling" text="+ 220" class="setup-upgrade-btn pit-title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="setup-stat-row setup-stat-row-last">
+                        <ui:VisualElement class="setup-stat-main">
+                            <ui:VisualElement class="setup-stat-header"><ui:Label text="ACCURACY" class="setup-stat-label pit-title" /><ui:Label name="setup-stat-accuracy-text" text="60%" class="setup-stat-pct pit-title" /></ui:VisualElement>
+                            <ui:VisualElement name="setup-stat-accuracy-boxes" class="setup-stat-boxes" />
+                        </ui:VisualElement>
+                        <ui:Button name="setup-upgrade-accuracy" text="+ 220" class="setup-upgrade-btn pit-title" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Compact Controls Strip (Character Select) -->
+                <ui:VisualElement name="setup-controls-card" class="setup-controls-card">
+                    <ui:VisualElement class="setup-ctrl-inline"><ui:Label text="WASD" class="setup-key-pill" /><ui:Label text="Drive" class="setup-key-word arcade-sub" /></ui:VisualElement>
+                    <ui:VisualElement class="setup-ctrl-inline"><ui:Label text="SPACE" class="setup-key-pill" /><ui:Label text="Drift" class="setup-key-word arcade-sub" /></ui:VisualElement>
+                    <ui:VisualElement class="setup-ctrl-inline"><ui:Label text="E" class="setup-key-pill" /><ui:Label text="Item" class="setup-key-word arcade-sub" /></ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Garage Tuning Progress (Shop Mode) -->
+                <ui:VisualElement name="setup-garage-card" class="setup-garage-card">
+                    <ui:Label name="setup-garage-tuning-progress" text="TUNED: 0 / 6 UPGRADES" class="setup-garage-progress arcade-sub" />
+                </ui:VisualElement>
+
+                <!-- Per-Car Paint & Livery Tab (Flat on blue rail) -->
+                <ui:VisualElement name="setup-cosmetics-card" class="setup-cosmetics-card">
+                    <ui:VisualElement class="setup-cosmetics-header">
+                        <ui:VisualElement class="setup-cosmetics-meta" picking-mode="Ignore">
+                            <ui:Label text="LIVERY" class="setup-cosmetics-title pit-title" picking-mode="Ignore" />
+                            <ui:Label name="setup-cosmetic-active-name" text="CLASSIC MINT" class="setup-cosmetic-active-name arcade-sub" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Button name="setup-cosmetic-action" text="EQUIPPED" class="setup-cosmetic-action pit-title" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="setup-cosmetic-list" class="setup-cosmetic-list" />
+                </ui:VisualElement>
+
+                <!-- 3D Toppers & Neon Underglow Tab (Flat on blue rail) -->
+                <ui:VisualElement name="setup-parts-card" class="setup-parts-card">
+                    <ui:VisualElement class="setup-parts-section">
+                        <ui:Label text="TOPPER" class="setup-parts-heading pit-title" picking-mode="Ignore" />
+                        <ui:VisualElement name="setup-topper-list" class="setup-parts-row" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="setup-parts-section">
+                        <ui:Label text="UNDERGLOW" class="setup-parts-heading pit-title" picking-mode="Ignore" />
+                        <ui:VisualElement name="setup-underglow-list" class="setup-parts-row" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="setup-parts-footer">
+                        <ui:Button name="setup-parts-action" text="EQUIPPED ★" class="setup-parts-action pit-title" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Drift & Boost Trail Tab (Flat on blue rail) -->
+                <ui:VisualElement name="setup-trail-card" class="setup-trail-card">
+                    <ui:Label text="BOOST &amp; DRIFT TRAIL" class="setup-parts-heading pit-title" picking-mode="Ignore" />
+                    <ui:VisualElement name="setup-trail-list" class="setup-trail-list" />
+                </ui:VisualElement>
+
+                <ui:Label name="setup-status" class="setup-status arcade-sub" />
             </ui:VisualElement>
+
+            <!-- Action Footer inside Right Panel -->
+            <ui:VisualElement class="setup-rail-actions">
+                <ui:Button name="setup-back" text="← BACK" class="pit-button setup-back pit-title" />
+                <ui:Button name="setup-continue" text="CHOOSE RACER" class="pit-button pit-primary setup-continue pit-title" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- CONSISTENT STRAIGHT COIN WALLET (Rendered AFTER setup-rail so it sits cleanly on top at 100% opacity) -->
+        <ui:VisualElement name="setup-wallet-badge" class="coin-pill-badge" picking-mode="Ignore">
+            <ui:VisualElement name="setup-wallet-icon" class="coin-pill-icon" picking-mode="Ignore" />
+            <ui:Label name="setup-wallet-amount" text="0" class="coin-pill-amount pit-title" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <!-- SEE ALL MODAL OVERLAY -->
+        <ui:VisualElement name="setup-all-overlay" class="setup-overlay">
+            <ui:VisualElement class="setup-overlay-header">
+                <ui:Label name="setup-overlay-title" text="ALL MAPS" class="pit-title setup-overlay-title" />
+                <ui:Button name="setup-close-overlay" text="CLOSE ×" class="pit-button pit-primary setup-close-overlay pit-title" />
+            </ui:VisualElement>
+            <ui:ScrollView name="setup-all-scroll" class="setup-all-scroll" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto">
+                <ui:VisualElement name="setup-all-choices" class="setup-all-choices" />
+            </ui:ScrollView>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

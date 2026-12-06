@@ -73,8 +73,8 @@ public static class PartyCartGameSettings
         {
             runtimePipeline.renderScale = Current.quality == 0 ? .8f : Current.quality == 1 ? .9f : 1f;
             runtimePipeline.shadowDistance = Current.quality == 0 ? 20f : Current.quality == 1 ? 28f : 35f;
-            runtimePipeline.shadowCascadeCount = Current.quality == 0 ? 1 : Current.quality == 1 ? 2 : 4;
-            QualitySettings.lodBias = Current.quality == 0 ? .8f : Current.quality == 1 ? 1.25f : 2f;
+            runtimePipeline.shadowCascadeCount = Current.quality == 0 ? 1 : 2;
+            QualitySettings.lodBias = Current.quality == 0 ? .8f : Current.quality == 1 ? 1.25f : 1.5f;
         }
         // Game View resolution belongs to the editor, not this game setting.
         if (display && !Application.isEditor)

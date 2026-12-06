@@ -1,18 +1,81 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="../../../_PartyCart/UI/PitPassTheme.uss" />
     <Style src="start.uss" />
-    <ui:VisualElement name="main-menu" class="menu-root pit-pass">
-        <ui:VisualElement class="menu-background" picking-mode="Ignore" />
-        <ui:VisualElement class="menu-rail">
-            <ui:Label text="PARTY CART" class="menu-wordmark pit-wordmark pit-title" picking-mode="Ignore" />
-            <ui:VisualElement class="menu-ticket">
-                <ui:VisualElement class="ticket-eyebrow" picking-mode="Ignore"><ui:Label text="●  TIKET MASUK" class="ticket-label" /><ui:Label text="NO. 004" class="ticket-serial" /></ui:VisualElement>
-                <ui:Button name="play-button" text="PLAY      ↗" class="pit-button pit-primary pit-title menu-play" />
-                <ui:VisualElement class="menu-secondary"><ui:Button name="shop-button" text="SHOP" class="pit-button menu-secondary-button menu-shop" /><ui:Button name="option-button" text="OPTION" class="pit-button menu-secondary-button" /></ui:VisualElement>
-                <ui:Button name="quit-button" text="QUIT" class="menu-quit" />
-                <ui:VisualElement class="ticket-footer" picking-mode="Ignore"><ui:Label name="menu-status" text="BUKAN BALAP BIASA." class="menu-status" /><ui:Label text="▌▏▎▏▌▎▏▏▌" class="ticket-barcode" /></ui:VisualElement>
+    <ui:VisualElement name="start-root" class="start-root pit-pass">
+
+        <!-- 1. TITLE SCREEN (Clean Center Focus + Polished Trophy + Lilita One Logo) -->
+        <ui:VisualElement name="title-screen" class="title-screen">
+            <ui:VisualElement name="title-backdrop" class="title-backdrop" picking-mode="Ignore" />
+            <ui:VisualElement name="title-sunburst" class="title-sunburst" picking-mode="Ignore" />
+            <ui:VisualElement name="title-confetti" class="title-confetti" picking-mode="Ignore" />
+
+            <ui:VisualElement class="title-center-stage" picking-mode="Ignore">
+                <ui:VisualElement class="title-emblem-stack" picking-mode="Ignore">
+                    <ui:VisualElement name="title-emblem" class="title-emblem" picking-mode="Ignore" />
+                    <ui:VisualElement name="title-trophy" class="title-trophy" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="title-logo-wrap" picking-mode="Ignore">
+                    <ui:Label text="PARTY CART" class="title-logo-shadow pit-title" picking-mode="Ignore" />
+                    <ui:Label text="PARTY CART" class="title-logo pit-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:Button name="title-begin-button" text="PRESS ANY KEY TO BEGIN" class="title-begin-button pit-title" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement class="car-caption" picking-mode="Ignore"><ui:Label text="■   JAGOANMU, SIAP GAS." /></ui:VisualElement>
+
+        <!-- 2. MAIN MENU HUB (Clean PARTY CART Logo Top-Left + Bright Diagonal CTR Sidebar + Big Straight Coin Wallet) -->
+        <ui:VisualElement name="main-menu" class="menu-root">
+            <ui:VisualElement name="menu-background" class="menu-background" picking-mode="Ignore" />
+
+            <ui:VisualElement class="menu-brand-stack" picking-mode="Ignore">
+                <ui:Label text="PARTY CART" class="menu-wordmark pit-wordmark pit-title" picking-mode="Ignore" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="menu-rail" class="menu-rail">
+                <ui:VisualElement name="menu-wallet-badge" class="coin-pill-badge" picking-mode="Ignore">
+                    <ui:VisualElement name="menu-wallet-icon" class="coin-pill-icon" picking-mode="Ignore" />
+                    <ui:Label name="menu-wallet-amount" text="0" class="coin-pill-amount pit-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+
+                <ui:VisualElement class="menu-nav-stack">
+                    <ui:Button name="play-button" text="PLAY RACE" class="hub-nav-btn hub-nav-btn--primary pit-title" />
+                    <ui:Button name="shop-button" text="GARAGE SHOP" class="hub-nav-btn pit-title" />
+                    <ui:Button name="option-button" text="SETTINGS" class="hub-nav-btn pit-title" />
+                    <ui:Button name="quit-button" text="QUIT" class="hub-nav-btn pit-title" />
+                </ui:VisualElement>
+
+                <ui:Label name="menu-status" text="" class="menu-status" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- 3. LOADING SCREEN -->
+        <ui:VisualElement name="loading-screen" class="loading-screen">
+            <ui:VisualElement name="loading-backdrop" class="loading-backdrop" picking-mode="Ignore" />
+            <ui:VisualElement class="loading-scrim" picking-mode="Ignore" />
+
+            <ui:VisualElement class="loading-header" picking-mode="Ignore">
+                <ui:Label text="NOW LOADING" class="loading-kicker pit-title" picking-mode="Ignore" />
+                <ui:Label name="loading-track-name" text="SAKURA FOREST" class="loading-track-name pit-title" picking-mode="Ignore" />
+                <ui:VisualElement class="loading-pills" picking-mode="Ignore">
+                    <ui:Label name="loading-racer-pill" text="POT HEAD" class="loading-pill loading-pill--white pit-title" picking-mode="Ignore" />
+                    <ui:Label name="loading-diff-pill" text="PRO • 1.35x COINS" class="loading-pill loading-pill--gold pit-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="loading-bottom" picking-mode="Ignore">
+                <ui:VisualElement class="loading-tip-card" picking-mode="Ignore">
+                    <ui:Label text="PRO TIP!" class="loading-tip-title pit-title" picking-mode="Ignore" />
+                    <ui:Label name="loading-tip-text" text="Hold SPACE while turning to drift and charge Turbo Boost! Press E to use items." class="loading-tip-text arcade-sub" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="loading-bar-shell" picking-mode="Ignore">
+                    <ui:VisualElement class="loading-bar-track" picking-mode="Ignore">
+                        <ui:VisualElement name="loading-bar-fill" class="loading-bar-fill" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="loading-bar-text" text="LOADING... 0%" class="loading-bar-text pit-title" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
     </ui:VisualElement>
 </ui:UXML>

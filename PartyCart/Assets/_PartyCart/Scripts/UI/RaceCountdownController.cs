@@ -5,12 +5,14 @@ using UnityEngine;
 [RequireComponent(typeof(RaceIntroCinematic))]
 public sealed class RaceCountdownController : MonoBehaviour
 {
+    public static bool CountdownStarted { get; private set; }
     public static bool RaceStarted { get; private set; } = true;
     public static double StartedAt { get; private set; } = double.NaN;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRaceState()
     {
+        CountdownStarted = false;
         RaceStarted = true;
         StartedAt = double.NaN;
     }
@@ -23,6 +25,7 @@ public sealed class RaceCountdownController : MonoBehaviour
 
     private void Awake()
     {
+        CountdownStarted = false;
         RaceStarted = false;
         StartedAt = double.NaN;
         countdownText = GetComponentInChildren<TMP_Text>(true);
@@ -51,6 +54,7 @@ public sealed class RaceCountdownController : MonoBehaviour
             yield break;
         }
 
+        CountdownStarted = true;
         for (int number = 3; number >= 1; number--)
         {
             countdownText.color = RaceHudTypography.Yellow;
@@ -76,6 +80,7 @@ public sealed class RaceCountdownController : MonoBehaviour
 
     private void OnDestroy()
     {
+        CountdownStarted = false;
         RaceStarted = true;
         StartedAt = double.NaN;
         if (outlinedFontMaterial != null)

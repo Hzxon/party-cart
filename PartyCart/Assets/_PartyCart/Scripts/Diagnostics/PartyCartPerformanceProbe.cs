@@ -23,6 +23,7 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
     {
         public string unityVersion, gpu, cpu, scene, quality, mode, error;
         public int width, height, targetFps, frames, seed, racers;
+        public int wrongWayFrames, needsHelpFrames, boostPads, itemBoxes, unanchoredObstacles, shadowWarnings, errorsLogged;
         public double durationSeconds, averageFps, overBudgetPercent, travelledMetres;
         public bool developmentBuild;
         public Distribution frameMs, cpuMainMs, cpuRenderMs, gpuMs, triangles, gcBytes;
@@ -33,6 +34,7 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
     private ProfilerRecorder[] recorders;
     private string output;
     private string mode;
+    private string targetScene;
     private int seconds;
     private int cap;
     private bool measuring;
@@ -41,8 +43,13 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
     private Vector3 previousPosition;
     private FungsiGerak driver;
     private Rigidbody body;
+    private PartyCartPlayerRecovery recovery;
     private WaypointManager route;
     private int nextWaypoint;
+    private int wrongWayFrames;
+    private int needsHelpFrames;
+    private int shadowWarnings;
+    private int errorsLogged;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     private static void Bootstrap()
@@ -56,9 +63,19 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
         var probe = host.AddComponent<PartyCartPerformanceProbe>();
         probe.output = Path.GetFullPath(path);
         probe.mode = Argument(args, "-pc-benchmark-mode", "baseline");
+        probe.targetScene = Argument(args, "-pc-benchmark-scene", "SampleScene");
         probe.seconds = int.TryParse(Argument(args, "-pc-benchmark-seconds", "45"), out int duration) ? Mathf.Clamp(duration, 10, 180) : 45;
         probe.cap = int.TryParse(Argument(args, "-pc-benchmark-fps", "-1"), out int fps) ? fps : -1;
+        Application.logMessageReceived += probe.OnLogMessage;
         probe.StartCoroutine(probe.Run());
+    }
+
+    private void OnLogMessage(string condition, string stackTrace, LogType type)
+    {
+        if (type == LogType.Exception || type == LogType.Error)
+            errorsLogged++;
+        else if (type == LogType.Warning && !string.IsNullOrEmpty(condition) && condition.Contains("shadow atlas"))
+            shadowWarnings++;
     }
 
     private static string Argument(string[] args, string name, string fallback)
@@ -75,7 +92,7 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
         Application.targetFrameRate = cap;
         Screen.SetResolution(1920, 932, FullScreenMode.Windowed);
         UnityEngine.Random.InitState(20261019);
-        yield return SceneManager.LoadSceneAsync("SampleScene");
+        yield return SceneManager.LoadSceneAsync(string.IsNullOrEmpty(targetScene) ? "SampleScene" : targetScene);
         double deadline = Time.realtimeSinceStartupAsDouble + 45;
         while ((!RaceCountdownController.RaceStarted || FindAnyObjectByType<FungsiGerak>() == null) && Time.realtimeSinceStartupAsDouble < deadline)
             yield return null;
@@ -88,6 +105,7 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
             yield break;
         }
         body = driver.GetComponent<Rigidbody>();
+        recovery = driver.GetComponent<PartyCartPlayerRecovery>();
         driver.enabled = false;
         float nearest = float.PositiveInfinity;
         for (int i = 0; i < route.waypoints.Count; i++)
@@ -144,6 +162,13 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
         float corner = Mathf.Clamp01(Mathf.Abs(Mathf.Atan2(local.x, local.z) * Mathf.Rad2Deg) / 60f);
         float speed = Mathf.Min(driver.speed, Mathf.Lerp(24f, 9f, corner));
         float steer = Mathf.Clamp(curvature * Mathf.Max(3f, body.linearVelocity.magnitude) * Mathf.Rad2Deg / Mathf.Max(1f, driver.turnSpeed), -1f, 1f);
+        // If blocked directly ahead by a static center obstacle (e.g. SampleScene center cone), swerve cleanly around it.
+        if (Physics.SphereCast(body.position + Vector3.up * 0.4f, 0.85f, driver.transform.forward, out var hit, 7f, ~0, QueryTriggerInteraction.Ignore) &&
+            hit.rigidbody != body && hit.normal.y < 0.5f)
+        {
+            float side = Vector3.Dot(hit.point - body.position, driver.transform.right) >= 0f ? -0.75f : 0.75f;
+            steer = Mathf.Clamp(steer + side, -1f, 1f);
+        }
         driver.DriveAutopilot(speed, steer);
     }
 
@@ -161,16 +186,32 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
         }
         travelled += Vector3.Distance(previousPosition, body.position);
         previousPosition = body.position;
+        if (recovery != null)
+        {
+            if (recovery.WrongWay) wrongWayFrames++;
+            if (recovery.NeedsHelp) needsHelpFrames++;
+        }
     }
 
     private void WriteReport(string error)
     {
+        int unanchored = 0;
+        foreach (var rb in FindObjectsByType<Rigidbody>(FindObjectsInactive.Exclude))
+        {
+            if (rb == null || rb.GetComponentInParent<RaceProgressTracker>() != null || rb.GetComponent<PartyCartBobOmbProjectile>() != null) continue;
+            if (!rb.isKinematic) unanchored++;
+        }
+
         var report = new Report
         {
             unityVersion = Application.unityVersion, gpu = SystemInfo.graphicsDeviceName, cpu = SystemInfo.processorType,
             scene = SceneManager.GetActiveScene().name, quality = QualitySettings.names[QualitySettings.GetQualityLevel()],
             width = Screen.width, height = Screen.height, mode = mode, error = error, targetFps = cap,
             seed = 20261019, developmentBuild = Debug.isDebugBuild, frames = frameTimes.Count,
+            wrongWayFrames = wrongWayFrames, needsHelpFrames = needsHelpFrames,
+            boostPads = PartyCartBoostPadManager.Instance != null ? PartyCartBoostPadManager.Instance.Pads.Count : 0,
+            itemBoxes = PartyCartItemTrackManager.Instance != null ? PartyCartItemTrackManager.Instance.ItemBoxes.Count : 0,
+            unanchoredObstacles = unanchored, shadowWarnings = shadowWarnings, errorsLogged = errorsLogged,
             durationSeconds = began > 0 ? Time.realtimeSinceStartupAsDouble - began : 0,
             travelledMetres = travelled, racers = FindObjectsByType<RaceProgressTracker>().Length,
             frameMs = Summarize(frameTimes)
@@ -211,6 +252,10 @@ public sealed class PartyCartPerformanceProbe : MonoBehaviour
         foreach (var recorder in recorders) recorder.Dispose();
         recorders = null;
     }
-    private void OnDestroy() => DisposeRecorders();
+    private void OnDestroy()
+    {
+        Application.logMessageReceived -= OnLogMessage;
+        DisposeRecorders();
+    }
 }
 #endif

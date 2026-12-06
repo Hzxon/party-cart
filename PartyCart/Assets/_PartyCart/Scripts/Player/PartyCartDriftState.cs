@@ -3,10 +3,10 @@ using System;
 /// <summary>Deterministic drift state; no input, transforms, audio, or race progress writes.</summary>
 public sealed class PartyCartDriftState
 {
-    public const float MinimumSpeed = 7f;
-    public const float ChargeSeconds = .9f;
+    public const float MinimumSpeed = 5.5f;
+    public const float ChargeSeconds = .42f;
     public const float BoostSeconds = .85f;
-    public const float SpeedMultiplier = 1.22f;
+    public const float SpeedMultiplier = 1.25f;
     public bool IsDrifting { get; private set; }
     public bool IsBoosting => BoostRemaining > 0;
     public bool Ready => IsDrifting && charge >= ChargeSeconds;

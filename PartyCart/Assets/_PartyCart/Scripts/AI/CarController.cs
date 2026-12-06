@@ -26,6 +26,8 @@ public class CarController : MonoBehaviour
     [Header("Stability")]
     public float antiRollForce = 8000f;
     public float downforce = 110f;
+    public float arcadeLateralGrip = 11f;
+    public float arcadeAcceleration = 11f;
 
     float currentSteer;
 
@@ -73,8 +75,15 @@ public class CarController : MonoBehaviour
 
         float torque = throttle * maxMotorTorque;
 
+        frontLeft.motorTorque = torque * 0.75f;
+        frontRight.motorTorque = torque * 0.75f;
         rearLeft.motorTorque = torque;
         rearRight.motorTorque = torque;
+
+        if (throttle > 0.05f && IsAnyWheelGrounded())
+        {
+            rb.AddForce(transform.forward * (throttle * arcadeAcceleration), ForceMode.Acceleration);
+        }
 
         float brakeTorque = brake * brakeForce;
 
@@ -85,6 +94,14 @@ public class CarController : MonoBehaviour
         frontRight.brakeTorque = brakeTorque;
         rearLeft.brakeTorque = brakeTorque;
         rearRight.brakeTorque = brakeTorque;
+    }
+
+    private bool IsAnyWheelGrounded()
+    {
+        return (frontLeft != null && frontLeft.isGrounded) ||
+               (frontRight != null && frontRight.isGrounded) ||
+               (rearLeft != null && rearLeft.isGrounded) ||
+               (rearRight != null && rearRight.isGrounded);
     }
 
     void ApplySteeringAssist()
@@ -104,6 +121,24 @@ public class CarController : MonoBehaviour
             Vector3.up * -angle * steeringAssist,
             ForceMode.Acceleration
         );
+
+        // Arcade lateral grip: redirects sideways tire slip along the car's forward heading
+        // so high-speed AI karts carve corners cleanly instead of understeering into fences.
+        if (IsAnyWheelGrounded())
+        {
+            Vector3 vel = rb.linearVelocity;
+            Vector3 forward = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            Vector3 right = Vector3.ProjectOnPlane(transform.right, Vector3.up).normalized;
+            float forwardSpeed = Vector3.Dot(vel, forward);
+            float lateralSpeed = Vector3.Dot(vel, right);
+            if (forwardSpeed > 2f)
+            {
+                float newLateral = Mathf.MoveTowards(lateralSpeed, 0f, arcadeLateralGrip * Time.fixedDeltaTime);
+                float recovered = Mathf.Abs(lateralSpeed) - Mathf.Abs(newLateral);
+                float newForward = forwardSpeed + recovered * 0.75f;
+                rb.linearVelocity = forward * newForward + right * newLateral + Vector3.up * vel.y;
+            }
+        }
     }
 
     public float GetSpeed()
@@ -148,8 +183,9 @@ public class CarController : MonoBehaviour
 
     public float GetSteeringLimit()
     {
-        return Mathf.Lerp(maxSteeringAngle, highSpeedSteeringAngle,
-            Mathf.Clamp01(GetSpeed() * 3.6f / 90f));
+        float highSpeedMin = Mathf.Max(highSpeedSteeringAngle, 25f);
+        return Mathf.Lerp(maxSteeringAngle, highSpeedMin,
+            Mathf.Clamp01(GetSpeed() * 3.6f / 120f));
     }
 
     void ApplyAntiRoll(WheelCollider left, WheelCollider right)

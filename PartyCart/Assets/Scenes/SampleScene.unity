@@ -925,9 +925,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FungsiGerak
   speed: 30
+  reverseMultiplier: 0.35
   acceleration: 10
   deceleration: 14
   turnSpeed: 100
+  grip: 8
 --- !u!114 &21730538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1536,6 +1538,13 @@ MonoBehaviour:
   speedVariance: 0.3
   lookAheadDistance: 10
   laneOffset: 0
+  enableRubberBanding: 1
+  maxCatchUpBoost: 0.18
+  maxLeadingSlowdown: 0.08
+  overtakeResponsiveness: 5.5
+  draftingDistanceMin: 3
+  draftingDistanceMax: 14
+  draftingBoostSpeed: 1.5
   steeringSensitivity: 1.15
   maxSteeringAtHighSpeed: 1
   corneringSlowdownAngle: 40
@@ -1575,6 +1584,8 @@ MonoBehaviour:
   centerOfMass: {fileID: 764401227}
   antiRollForce: 6000
   downforce: 80
+  arcadeLateralGrip: 11
+  arcadeAcceleration: 11
 --- !u!114 &41528432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4675,7 +4686,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 195139869}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &195139874
 Transform:
   m_ObjectHideFlags: 0
@@ -4943,7 +4954,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4981,10 +4992,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (18)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5014,8 +5021,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &206530079
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -5038,8 +5046,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -5421,7 +5429,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 228492318}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &228492323
 Transform:
   m_ObjectHideFlags: 0
@@ -7259,7 +7267,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7297,10 +7305,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (13)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7330,8 +7334,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &275857947
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7354,8 +7359,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -9064,7 +9069,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314511943}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &314511947
 Transform:
   m_ObjectHideFlags: 0
@@ -11856,10 +11861,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (5)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11889,8 +11890,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &416564714
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -11913,8 +11915,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -13039,8 +13041,61 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: bc9773c775d98153b91b9a7c25ecccab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 441574466}
+    - targetCorrespondingSourceObject: {fileID: 100002, guid: bc9773c775d98153b91b9a7c25ecccab, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 441574467}
   m_SourcePrefab: {fileID: 100100000, guid: bc9773c775d98153b91b9a7c25ecccab, type: 3}
+--- !u!1 &441574465 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 100002, guid: bc9773c775d98153b91b9a7c25ecccab, type: 3}
+  m_PrefabInstance: {fileID: 441574464}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &441574466
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441574465}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.328, y: 2.67, z: 0.337}
+  m_Center: {x: 0, y: 1.345, z: -1.092}
+--- !u!65 &441574467
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 441574465}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.328, y: 2.67, z: 0.337}
+  m_Center: {x: 0, y: 1.345, z: 1.092}
 --- !u!1 &445557993
 GameObject:
   m_ObjectHideFlags: 0
@@ -13939,16 +13994,45 @@ PrefabInstance:
       value: Instance-36
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 981772499143351797, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 981772499143351797, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 474788548}
   m_SourcePrefab: {fileID: 100100000, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
 --- !u!4 &474788546 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2845441303590335136, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
   m_PrefabInstance: {fileID: 474788545}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &474788547 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 981772499143351797, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
+  m_PrefabInstance: {fileID: 474788545}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &474788548
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 474788547}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 43518279020235164, guid: 488c1b23b5470bb4986ad7d362420766, type: 3}
 --- !u!1 &480825079
 GameObject:
   m_ObjectHideFlags: 0
@@ -15128,7 +15212,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 522863426}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &522863431
 Transform:
   m_ObjectHideFlags: 0
@@ -18690,7 +18774,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -18728,10 +18812,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (7)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -18761,8 +18841,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &621989924
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -18785,8 +18866,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -20857,7 +20938,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -20895,10 +20976,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (17)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -20928,8 +21005,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &696230769
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20952,8 +21030,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -21263,7 +21341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -21301,10 +21379,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (11)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -21334,8 +21408,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &709407474
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -21358,8 +21433,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -24420,10 +24495,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -24453,8 +24524,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &800754599
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -24477,8 +24549,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -26274,7 +26346,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -26312,10 +26384,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (15)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -26345,8 +26413,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &860422881
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -26369,8 +26438,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -31169,7 +31238,7 @@ Terrain:
   m_Enabled: 1
   serializedVersion: 6
   m_TerrainData: {fileID: 15600000, guid: 7e372df17102fa84881c5473d75d951c, type: 2}
-  m_TreeDistance: 5000
+  m_TreeDistance: 700
   m_TreeBillboardDistance: 50
   m_TreeCrossFadeLength: 5
   m_TreeMaximumFullLODCount: 50
@@ -31181,7 +31250,7 @@ Terrain:
   m_HeightmapMaximumLOD: 0
   m_ShadowCastingMode: 2
   m_DrawHeightmap: 1
-  m_DrawInstanced: 0
+  m_DrawInstanced: 1
   m_DrawTreesAndFoliage: 1
   m_StaticShadowCaster: 0
   m_IgnoreQualitySettings: 0
@@ -33013,7 +33082,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1080291075}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1080291080
 Transform:
   m_ObjectHideFlags: 0
@@ -33125,10 +33194,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (6)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -33158,8 +33223,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1088853986
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -33182,8 +33248,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -33462,6 +33528,13 @@ MonoBehaviour:
   speedVariance: 0.3
   lookAheadDistance: 10
   laneOffset: 0
+  enableRubberBanding: 1
+  maxCatchUpBoost: 0.18
+  maxLeadingSlowdown: 0.08
+  overtakeResponsiveness: 5.5
+  draftingDistanceMin: 3
+  draftingDistanceMax: 14
+  draftingBoostSpeed: 1.5
   steeringSensitivity: 1.15
   maxSteeringAtHighSpeed: 1
   corneringSlowdownAngle: 40
@@ -33501,6 +33574,8 @@ MonoBehaviour:
   centerOfMass: {fileID: 701864660}
   antiRollForce: 6000
   downforce: 80
+  arcadeLateralGrip: 11
+  arcadeAcceleration: 11
 --- !u!114 &1093112412
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -34864,10 +34939,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -34906,8 +34977,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -34924,8 +34995,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!1 &1128542106
 GameObject:
   m_ObjectHideFlags: 0
@@ -35397,7 +35469,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -35435,10 +35507,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (14)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -35468,8 +35536,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1145175344
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -35492,8 +35561,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -35612,7 +35681,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1148840920}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1148840925
 Transform:
   m_ObjectHideFlags: 0
@@ -36129,10 +36198,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -36162,8 +36227,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1175331222
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -36186,8 +36252,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -37995,7 +38061,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1192099726}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1192099731
 Transform:
   m_ObjectHideFlags: 0
@@ -39086,7 +39152,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1225937740}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1225937745
 Transform:
   m_ObjectHideFlags: 0
@@ -40346,7 +40412,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -40384,10 +40450,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (8)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -40417,8 +40479,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1252187219
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -40441,8 +40504,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -41558,6 +41621,13 @@ MonoBehaviour:
   speedVariance: 0.3
   lookAheadDistance: 10
   laneOffset: 0
+  enableRubberBanding: 1
+  maxCatchUpBoost: 0.18
+  maxLeadingSlowdown: 0.08
+  overtakeResponsiveness: 5.5
+  draftingDistanceMin: 3
+  draftingDistanceMax: 14
+  draftingBoostSpeed: 1.5
   steeringSensitivity: 1.15
   maxSteeringAtHighSpeed: 1
   corneringSlowdownAngle: 40
@@ -41597,6 +41667,8 @@ MonoBehaviour:
   centerOfMass: {fileID: 526343174}
   antiRollForce: 6000
   downforce: 80
+  arcadeLateralGrip: 11
+  arcadeAcceleration: 11
 --- !u!114 &1280069308
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -43593,7 +43665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -43631,10 +43703,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (12)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -43664,8 +43732,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1366038001
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -43688,8 +43757,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -44002,7 +44071,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1375255791}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1375255796
 Transform:
   m_ObjectHideFlags: 0
@@ -45270,7 +45339,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1420491698}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &1420491703
 Transform:
   m_ObjectHideFlags: 0
@@ -50014,7 +50083,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -50052,10 +50121,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (16)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -50085,8 +50150,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1565753844
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -50109,8 +50175,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -51727,10 +51793,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (3)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -51760,8 +51822,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1624360612
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -51784,8 +51847,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -52354,7 +52417,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -52392,10 +52455,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (10)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -52425,8 +52484,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1638631969
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -52449,8 +52509,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -55094,10 +55154,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (4)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -55127,8 +55183,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &1704460717
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -55151,8 +55208,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -63759,7 +63816,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -63797,10 +63854,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (19)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -63830,8 +63883,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &2010326252
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -63854,8 +63908,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -65699,7 +65753,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.1
+      value: 0.69995767
       objectReference: {fileID: 0}
     - target: {fileID: 2398720969365487457, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
       propertyPath: m_LocalPosition.z
@@ -65737,10 +65791,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Traffic_Cone (9)
       objectReference: {fileID: 0}
-    - target: {fileID: 3027026634398967259, guid: 91f52158c9778b8449097ce986f1b0b3, type: 3}
-      propertyPath: m_TagString
-      value: Player
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -65770,8 +65820,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ConeSlow
   speedMultiplier: 0.5
-  launchForce: 15
-  spinForce: 10
+  hitCooldown: 0.85
+  reboundImpulse: 2.6
+  glanceImpulse: 3.8
 --- !u!54 &2068866484
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -65794,8 +65845,8 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
-  m_IsKinematic: 0
+  m_UseGravity: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -67843,7 +67894,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2134117382}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: 1292341653474595800, guid: dec7e1d9d56bc974db9364f44a045701, type: 3}
 --- !u!4 &2134117387
 Transform:
   m_ObjectHideFlags: 0
