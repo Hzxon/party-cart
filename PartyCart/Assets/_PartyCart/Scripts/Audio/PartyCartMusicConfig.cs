@@ -25,6 +25,10 @@ public sealed class PartyCartMusicConfig : ScriptableObject
     [Tooltip("Musik saat layar hasil finish muncul (Standings). Jika kosong, musik balapan diturunkan volumenya secara halus.")]
     public AudioClip resultsMusic;
 
+    [Header("Map-Specific Race Music")]
+    [Tooltip("Musik balapan khusus untuk map Medieval Keep (scene Map3).")]
+    public AudioClip medievalRaceMusic;
+
     [Header("Playback Mix")]
     [Range(0f, 1f)] public float lobbyVolume = 0.72f;
     [Range(0f, 1f)] public float selectionVolume = 0.74f;
@@ -48,6 +52,16 @@ public sealed class PartyCartMusicConfig : ScriptableObject
     public AudioClip ResolveLobbyClip() => lobbyMusic != null ? lobbyMusic : Resources.Load<AudioClip>("PartyCart/Audio/BGM_Lobby_Loading1");
     public AudioClip ResolveSelectionClip() => selectionMusic != null ? selectionMusic : Resources.Load<AudioClip>("PartyCart/Audio/BGM_Selection_Loading2");
     public AudioClip ResolveRaceClip() => raceMusic != null ? raceMusic : Resources.Load<AudioClip>("PartyCart/Audio/BGM_Race_FestivalDay");
+    public AudioClip ResolveMedievalRaceClip() => medievalRaceMusic != null ? medievalRaceMusic : Resources.Load<AudioClip>("PartyCart/Audio/BGM_Race_MedievalKeep");
+    public AudioClip ResolveRaceClip(string sceneName)
+    {
+        if (string.Equals(sceneName, "Map3", System.StringComparison.OrdinalIgnoreCase))
+        {
+            var medieval = ResolveMedievalRaceClip();
+            if (medieval != null) return medieval;
+        }
+        return ResolveRaceClip();
+    }
     public AudioClip ResolveFinalLapClip() => finalLapMusic != null ? finalLapMusic : Resources.Load<AudioClip>("PartyCart/Audio/FinalLapMusic");
     public AudioClip ResolveResultsClip() => resultsMusic != null ? resultsMusic : Resources.Load<AudioClip>("PartyCart/Audio/BGM_Results_Standings");
 }

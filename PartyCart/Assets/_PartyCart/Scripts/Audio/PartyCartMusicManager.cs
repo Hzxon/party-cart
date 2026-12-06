@@ -33,6 +33,7 @@ public sealed class PartyCartMusicManager : MonoBehaviour
     private float currentPitch = 1f;
     private float activeFadeSeconds = 0.75f;
     private bool inRaceScene;
+    private string activeSceneName;
     private LapManager lapManager;
     private PartyCartStartMenu startMenu;
 
@@ -110,6 +111,7 @@ public sealed class PartyCartMusicManager : MonoBehaviour
 
     private void RefreshSceneState()
     {
+        activeSceneName = SceneManager.GetActiveScene().name;
         lapManager = FindAnyObjectByType<LapManager>();
         startMenu = lapManager == null ? FindAnyObjectByType<PartyCartStartMenu>() : null;
         inRaceScene = lapManager != null;
@@ -174,12 +176,14 @@ public sealed class PartyCartMusicManager : MonoBehaviour
         }
         else if (lapManager.RaceFinished)
         {
+            string sceneName = !string.IsNullOrEmpty(activeSceneName) ? activeSceneName : SceneManager.GetActiveScene().name;
             var resultsClip = config.ResolveResultsClip();
-            desiredClip = resultsClip != null ? resultsClip : config.ResolveRaceClip();
+            desiredClip = resultsClip != null ? resultsClip : config.ResolveRaceClip(sceneName);
             desiredVolume = resultsClip != null ? config.resultsVolume : Mathf.Min(config.raceVolume, config.resultsVolume);
         }
         else if (lapManager.TotalLaps > 1 && lapManager.CurrentLap >= lapManager.TotalLaps)
         {
+            string sceneName = !string.IsNullOrEmpty(activeSceneName) ? activeSceneName : SceneManager.GetActiveScene().name;
             var finalClip = config.ResolveFinalLapClip();
             if (finalClip != null)
             {
@@ -188,14 +192,15 @@ public sealed class PartyCartMusicManager : MonoBehaviour
             }
             else
             {
-                desiredClip = config.ResolveRaceClip();
+                desiredClip = config.ResolveRaceClip(sceneName);
                 desiredVolume = config.finalLapVolume;
                 desiredPitch = config.finalLapPitch;
             }
         }
         else
         {
-            desiredClip = config.ResolveRaceClip();
+            string sceneName = !string.IsNullOrEmpty(activeSceneName) ? activeSceneName : SceneManager.GetActiveScene().name;
+            desiredClip = config.ResolveRaceClip(sceneName);
             desiredVolume = config.raceVolume;
             if (!RaceCountdownController.RaceStarted)
             {

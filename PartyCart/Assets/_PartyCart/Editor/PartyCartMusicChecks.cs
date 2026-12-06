@@ -113,11 +113,13 @@ public static class PartyCartMusicChecks
         var lobby = config.ResolveLobbyClip();
         var selection = config.ResolveSelectionClip();
         var race = config.ResolveRaceClip();
+        var medievalRace = config.ResolveRaceClip("Map3");
         var results = config.ResolveResultsClip();
-        Check(editReport, "MusicConfig resolves BGM_Lobby_Loading1, BGM_Selection_Loading2, BGM_Race_FestivalDay, and BGM_Results_Standings",
+        Check(editReport, "MusicConfig resolves BGM_Lobby_Loading1, BGM_Selection_Loading2, BGM_Race_FestivalDay, BGM_Race_MedievalKeep, and BGM_Results_Standings",
             lobby != null && lobby.name == "BGM_Lobby_Loading1" &&
             selection != null && selection.name == "BGM_Selection_Loading2" &&
             race != null && race.name == "BGM_Race_FestivalDay" &&
+            medievalRace != null && medievalRace.name == "BGM_Race_MedievalKeep" &&
             results != null && results.name == "BGM_Results_Standings");
     }
 

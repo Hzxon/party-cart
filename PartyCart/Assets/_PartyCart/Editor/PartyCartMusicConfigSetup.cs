@@ -13,6 +13,7 @@ internal static class PartyCartMusicConfigSetup
     private const string LobbyAudioPath = "Assets/Resources/PartyCart/Audio/BGM_Lobby_Loading1.wav";
     private const string SelectionAudioPath = "Assets/Resources/PartyCart/Audio/BGM_Selection_Loading2.wav";
     private const string RaceAudioPath = "Assets/Resources/PartyCart/Audio/BGM_Race_FestivalDay.wav";
+    private const string MedievalRaceAudioPath = "Assets/Resources/PartyCart/Audio/BGM_Race_MedievalKeep.wav";
     private const string ResultsAudioPath = "Assets/Resources/PartyCart/Audio/BGM_Results_Standings.wav";
 
     static PartyCartMusicConfigSetup()
@@ -44,6 +45,7 @@ internal static class PartyCartMusicConfigSetup
         ConfigureMusicImporter(LobbyAudioPath);
         ConfigureMusicImporter(SelectionAudioPath);
         ConfigureMusicImporter(RaceAudioPath);
+        ConfigureMusicImporter(MedievalRaceAudioPath);
         ConfigureMusicImporter(ResultsAudioPath);
 
         var config = AssetDatabase.LoadAssetAtPath<PartyCartMusicConfig>(AssetPath);
@@ -63,11 +65,13 @@ internal static class PartyCartMusicConfigSetup
         var lobbyClip = AssetDatabase.LoadAssetAtPath<AudioClip>(LobbyAudioPath);
         var selectionClip = AssetDatabase.LoadAssetAtPath<AudioClip>(SelectionAudioPath);
         var raceClip = AssetDatabase.LoadAssetAtPath<AudioClip>(RaceAudioPath);
+        var medievalRaceClip = AssetDatabase.LoadAssetAtPath<AudioClip>(MedievalRaceAudioPath);
         var resultsClip = AssetDatabase.LoadAssetAtPath<AudioClip>(ResultsAudioPath);
 
         if (config.lobbyMusic == null && lobbyClip != null) { config.lobbyMusic = lobbyClip; dirty = true; }
         if (config.selectionMusic == null && selectionClip != null) { config.selectionMusic = selectionClip; dirty = true; }
         if (config.raceMusic == null && raceClip != null) { config.raceMusic = raceClip; dirty = true; }
+        if (config.medievalRaceMusic == null && medievalRaceClip != null) { config.medievalRaceMusic = medievalRaceClip; dirty = true; }
         if (config.resultsMusic == null && resultsClip != null)
         {
             config.resultsMusic = resultsClip;
