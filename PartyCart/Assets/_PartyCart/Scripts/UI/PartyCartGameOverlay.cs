@@ -301,12 +301,12 @@ public sealed class PartyCartGameOverlay : MonoBehaviour
             driver.gameObject.AddComponent<PartyCartDriftEffects>();
         if (driver != null && driver.GetComponent<PartyCartKartVisualJuice>() == null)
             driver.gameObject.AddComponent<PartyCartKartVisualJuice>();
+        // Keep plain CameraFollow POV without dynamic FOV/bank/pullback/distortion effects.
         var followCam = FindAnyObjectByType<CameraFollow>();
-        if (followCam != null && driver != null)
+        if (followCam != null)
         {
-            var camFx = followCam.GetComponent<PartyCartRaceCameraEffects>();
-            if (camFx == null) camFx = followCam.gameObject.AddComponent<PartyCartRaceCameraEffects>();
-            camFx.BindDriver(driver, laps);
+            var existingCamFx = followCam.GetComponent<PartyCartRaceCameraEffects>();
+            if (existingCamFx != null) existingCamFx.enabled = false;
         }
         if (WaypointManager.Instance != null && PartyCartItemTrackManager.Instance == null)
             new GameObject("Item Boxes").AddComponent<PartyCartItemTrackManager>();
